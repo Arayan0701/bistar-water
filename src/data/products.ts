@@ -66,7 +66,7 @@ export const products: Product[] = [
     gallery: [
       "/images/products/bistar-normal.png",
       "/images/products/bistar-500ml.png",
-      "/images/products/bistar-1l.png"
+      "/images/products/Bistar-1l.png"
       // "/images/products/bistar-premium.png",
     ],
     accent: "#d80880",
