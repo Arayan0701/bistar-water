@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Fredoka } from "next/font/google";
 import "./globals.css";
@@ -11,28 +12,55 @@ const fredoka = Fredoka({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bistarwater.com"),
+
   title: {
-    default: "Bistar Water",
-    template: "%s – Bistar Water",
+    default: "Bistar Water | Pure & Premium Drinking Water",
+    template: "%s | Bistar Water",
   },
+
   description:
-    "Experience the purity of Bistar Water with advanced filtration, trusted quality, and refreshing hydration crafted for every lifestyle. Rewake premium water and Max Beverages from Bistar Beverages Pvt. Ltd., Rajkot.",
+    "Discover Bistar Water, Rewake Premium Water and our refreshing beverage range. Quality packaged drinking water from Bistar Beverages Pvt. Ltd., Rajkot, Gujarat.",
+
   keywords: [
     "Bistar Water",
-    "Rewake",
-    "Max Beverages",
-    "packaged drinking water",
-    "Rajkot",
-    "Gujarat",
+    "Bistar Beverages Pvt Ltd",
+    "Packaged Drinking Water",
+    "Premium Drinking Water",
+    "Rewake Premium Water",
+    "Bistar Products",
+    "Drinking Water Company in Gujarat",
+    "Water Manufacturer in Rajkot",
+    "Gujarat Beverage Company",
   ],
+
+  authors: [{ name: "Bistar Beverages Pvt. Ltd." }],
+
   openGraph: {
-    title: "Bistar Water",
+    title: "Bistar Water | Pure & Premium Drinking Water",
     description:
-      "Premium packaged drinking water, Rewake, and Max Beverages from Bistar Beverages Pvt. Ltd.",
+      "Explore Bistar Water, Rewake Premium Water and our beverage collection. A Bistar Beverages brand from Gujarat.",
     url: "https://bistarwater.com",
     siteName: "Bistar Water",
+    locale: "en_IN",
     type: "website",
   },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Bistar Water | Pure & Premium Drinking Water",
+    description:
+      "Discover Bistar Water and Rewake Premium Water by Bistar Beverages Pvt. Ltd.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
@@ -41,6 +69,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/icon.png" }],
     shortcut: ["/favicon.ico"],
   },
+
   alternates: {
     canonical: "/",
   },
@@ -58,6 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link focus-ring" href="#main">
           Skip to content
         </a>
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -65,19 +95,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "Bistar Beverages Pvt. Ltd.",
+              alternateName: "Bistar Water",
               url: "https://bistarwater.com",
+              logo: "https://bistarwater.com/icon.png",
               email: "info@bistarwater.com",
               telephone: "+91-97147-99001",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "LS 1012, Plot No.1, Lotus Park, village-Chibhda, Ta. Lodhika",
+                streetAddress:
+                  "LS 1012, Plot No.1, Lotus Park, village-Chibhda, Ta. Lodhika",
                 addressLocality: "Rajkot",
+                addressRegion: "Gujarat",
                 postalCode: "360035",
                 addressCountry: "IN",
               },
             }),
           }}
         />
+
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
