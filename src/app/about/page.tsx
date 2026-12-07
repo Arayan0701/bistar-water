@@ -45,7 +45,7 @@ const clientLogoRows = [
 ];
 
 // CLIENT LOGO STRIP
-export function ClientsStrip() {
+function ClientsStrip() {
   return (
     <section className="overflow-hidden bg-paper-2 py-[var(--section-y)]">
       <div className="container-page">
