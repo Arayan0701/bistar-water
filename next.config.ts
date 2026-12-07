@@ -15,6 +15,20 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
     unoptimized: true,
   },
+
+  async headers() {
+    return [
+      {
+        source: "/pdf.worker.min.mjs",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/javascript; charset=utf-8",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
