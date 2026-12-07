@@ -1,65 +1,116 @@
-const CACHE_NAME = "bistar-water-v1";
+
+const CACHE_NAME = "bistar-water-v2";
+
 const ESSENTIAL_ASSETS = [
   "/",
-  "/images/logos/bistar game logo.png",
-  "/images/products/bistar-pro.png",
+  "/images/products/Bistar-game.png",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ESSENTIAL_ASSETS).catch(() => undefined);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      try {
+        await cache.addAll(ESSENTIAL_ASSETS);
+      } catch (error) {
+        console.warn("Some offline assets could not be cached:", error);
+      }
     })
   );
+
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
+    (async () => {
+      const keys = await caches.keys();
+
+      await Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key.startsWith("bistar-water-") && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
-      )
-    )
+      );
+
+      await self.clients.claim();
+    })()
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
+
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for navigation/HTML so online users always get fresh content
+  // Navigation: Network first, cached homepage only as offline fallback
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      (async () => {
+        try {
+          const response = await fetch(request);
+
+          if (response.ok && url.pathname === "/") {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put("/", response.clone());
+          }
+
           return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
+        } catch {
+          const cached = await caches.match("/");
+
+          if (cached) return cached;
+
+          return new Response(
+            "You are offline. Please reconnect to continue.",
+            {
+              status: 503,
+              headers: {
+                "Content-Type": "text/plain",
+              },
+            }
+          );
+        }
+      })()
     );
+
     return;
   }
 
-  // Cache-first for static assets/images
-  event.respondWith(
-    caches.match(request).then(
-      (cached) =>
-        cached ||
-        fetch(request).then((response) => {
-          if (response.ok && (url.pathname.startsWith("/images/") || url.pathname.startsWith("/_next/static/"))) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+  // Never cache API requests or Next.js development resources
+  if (
+    url.pathname.startsWith("/api/") ||
+    url.pathname.startsWith("/_next/")
+  ) {
+    return;
+  }
+
+  // Network first for images and public assets
+  if (
+    url.pathname.startsWith("/images/") ||
+    url.pathname.startsWith("/fonts/")
+  ) {
+    event.respondWith(
+      (async () => {
+        try {
+          const response = await fetch(request);
+
+          if (response.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
           }
+
           return response;
-        })
-    )
-  );
+        } catch {
+          const cached = await caches.match(request);
+
+          if (cached) return cached;
+
+          return new Response("", { status: 503 });
+        }
+      })()
+    );
+  }
 });

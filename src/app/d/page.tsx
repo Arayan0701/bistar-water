@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const dynamic = "force-dynamic";
 
 /** QR-only landing — intentionally omitted from main nav and footer. */
 export default function DistributorPage() {

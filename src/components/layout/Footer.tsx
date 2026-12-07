@@ -18,7 +18,7 @@ export function Footer() {
               unoptimized
             />
             <p className="mt-6 text-sm leading-7 text-ink-soft">
-              Packaged drinking water, premium Rewake, and Max beverages — trusted across retail, HORECA and
+              Bistar is a leading packaged drinking water brand, trusted across retail, HORECA and
               distribution.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -82,7 +82,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-ink/8 pt-8">
           <div className="flex flex-wrap items-center gap-6">
-            <Image src="/images/logos/rewake-luxe.png" alt="Rewake" width={110} height={32} className="h-7 w-auto object-contain" />
+            {/* <Image src="/images/logos/rewake-luxe.png" alt="Rewake" width={110} height={32} className="h-7 w-auto object-contain" /> */}
             {/* <Image src="/images/logos/max.png" alt="Max" width={110} height={32} className="h-7 w-auto object-contain" /> */}
           </div>
           <div className="flex flex-wrap gap-4 text-sm text-muted">

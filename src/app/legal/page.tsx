@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   description: `Public certificates, licenses and documentation from ${site.legalName}.`,
 };
 
-export const dynamic = "force-dynamic";
 
 export default function LegalPage() {
   const { legalDocs } = readCms();

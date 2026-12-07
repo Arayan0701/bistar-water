@@ -8,8 +8,7 @@ export const metadata: Metadata = {
 };
 
 const mapSrc =
-  "https://www.google.com/maps?q=LS%201012%2C%20Plot%20No.1%2C%20Lotus%20Park%2C%20village-Chibhda%2C%20Ta.%20Lodhika%2C%20Dist.%20Rajkot%20-%20360035&output=embed";
-
+  "https://www.google.com/maps?q=22.1750269,70.6765034&z=17&output=embed";
 export default function ContactPage() {
   return (
     <div className="pt-28">
@@ -53,12 +52,13 @@ export default function ContactPage() {
         </div>
       </section>
       <section className="container-page pb-24">
-        <div className="overflow-hidden rounded-[1.6rem] border border-ink/8">
+        <div className="overflow-hidden rounded-[1.6rem] border border-ink/8 shadow-lg">
           <iframe
-            title="Bistar Beverages Unit 1, Rajkot"
+            title="Bistar Beverages Pvt. Ltd. Location"
             src={mapSrc}
-            className="h-[420px] w-full"
+            className="h-[450px] w-full"
             loading="lazy"
+            allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
