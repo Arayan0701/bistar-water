@@ -11,7 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import * as pdfjsLib from "pdfjs-dist";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
 
 type PDFDocument = Awaited<
     ReturnType<typeof pdfjsLib.getDocument>["promise"]
