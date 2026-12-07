@@ -1,8 +1,5 @@
-
 import type { NextConfig } from "next";
 import path from "path";
-
-const isProduction = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.10"],
@@ -13,8 +10,7 @@ const nextConfig: NextConfig = {
 
   output: "export",
 
-  // GitHub repository deployment path
-  basePath: isProduction ? "/bistar-water" : "",
+  basePath: "",
 
   trailingSlash: true,
 
