@@ -23,6 +23,10 @@ export function SiteShell({
     pathname === "/d" ||
     pathname.startsWith("/d/");
 
+  const isGame =
+    pathname === "/game" ||
+    pathname === "/game/";
+
   // ADMIN PAGES
   if (isAdmin) {
     return (
@@ -34,6 +38,15 @@ export function SiteShell({
 
   // DISTRIBUTOR PAGES
   if (isDistributor) {
+    return (
+      <main id="main" className="flex-1">
+        {children}
+      </main>
+    );
+  }
+
+  // GAME PAGE - FULL SCREEN
+  if (isGame) {
     return (
       <main id="main" className="flex-1">
         {children}

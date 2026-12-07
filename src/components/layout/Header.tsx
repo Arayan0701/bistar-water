@@ -105,6 +105,14 @@ export function Header() {
                 </Link>
               );
             })}
+
+            {/* PLAY GAME - SAME NAV STYLE */}
+            <Link
+              href="/game"
+              className="focus-ring text-[0.7rem] tracking-[0.16em] uppercase text-ink/80 transition hover:text-[#F60293]"
+            >
+              PLAY GAME
+            </Link>
           </nav>
 
           {/* DESKTOP CONTACT */}
@@ -141,14 +149,12 @@ export function Header() {
                   open && "translate-y-[5px] rotate-45"
                 )}
               />
-
               <span
                 className={cn(
                   "h-px w-full bg-ink transition",
                   open && "opacity-0"
                 )}
               />
-
               <span
                 className={cn(
                   "h-px w-full bg-ink transition",
@@ -202,6 +208,16 @@ export function Header() {
               ) : null}
             </div>
           ))}
+
+          {/* MOBILE PLAY GAME */}
+          <Link
+            href="/game"
+            tabIndex={open ? 0 : -1}
+            className="focus-ring text-2xl transition hover:text-[#F60293]"
+            onClick={() => setOpen(false)}
+          >
+            PLAY GAME
+          </Link>
 
           <Link
             href="/contact"
