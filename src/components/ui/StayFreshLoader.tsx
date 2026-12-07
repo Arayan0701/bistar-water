@@ -439,7 +439,7 @@ export function StayFreshLoader() {
 
         {/* Actual Transparent Bistar Bottle Asset */}
         <Image
-          src="/images/products/Bistar-game.png"
+          src="/images/products/bistar-premium.png"
           alt="Bistar Water Bottle"
           fill
           priority
