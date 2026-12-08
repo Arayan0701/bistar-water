@@ -11,10 +11,36 @@ import {
 } from "@/data/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
+
 export const metadata: Metadata = {
-  title: "About Us",
-  description: aboutPage.p1,
+  title: "About Bistar Beverages | Our Company & Brands",
+  description:
+    "Learn about Bistar Beverages Pvt. Ltd., a Gujarat-based beverage company behind Bistar Water and Rewake Premium Water. Discover our company, quality commitment and beverage brands.",
+
+  keywords: [
+    "About Bistar Beverages",
+    "Bistar Beverages Pvt Ltd",
+    "Bistar Water Company",
+    "Rewake Premium Water",
+    "Beverage Company Gujarat",
+    "Water Manufacturer Rajkot",
+    "Bistar Company Profile",
+  ],
+
+  alternates: {
+    canonical: "/about",
+  },
+
+  openGraph: {
+    title: "About Bistar Beverages | Bistar Water",
+    description:
+      "Discover the company, brands and quality commitment behind Bistar Beverages Pvt. Ltd.",
+    url: "https://bistarwater.com/about",
+    siteName: "Bistar Water",
+    type: "website",
+  },
 };
+
 
 // CLIENT LOGOS
 const clientLogos = [
@@ -30,8 +56,8 @@ const clientLogos = [
   { name: "Toyota", logo: "/images/clients/Toyota.png" },
   { name: "Hyundai", logo: "/images/clients/Hyundai.png" },
   { name: "Honda", logo: "/images/clients/Honda.png" },
-  { name: "TVS Motor", logo: "/images/clients/TVS.png" },
-  { name: "IndiGo", logo: "/images/clients/IndiGo.png" },
+  { name: "TVS Motor", logo: "/images/clients/Tvs.png" },
+  { name: "IndiGo", logo: "/images/clients/Indigo.png" },
   { name: "RK University", logo: "/images/clients/rk-university.png" },
   { name: "Marwadi University", logo: "/images/clients/Marwadi.png" },
   { name: "Radisson", logo: "/images/clients/radisson.png" },

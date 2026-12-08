@@ -2,10 +2,36 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { site } from "@/data/site";
 
+
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Bistar Beverages Pvt. Ltd. in Rajkot for premium bottled water solutions.",
+  title: "Contact Bistar Beverages | Bistar Water Rajkot",
+  description:
+    "Get in touch with Bistar Beverages Pvt. Ltd. for Bistar Water, Rewake Premium Water and beverage enquiries. Contact our team in Rajkot, Gujarat, India.",
+
+  keywords: [
+    "Contact Bistar Beverages",
+    "Bistar Water Contact",
+    "Bistar Beverages Rajkot",
+    "Bistar Water Gujarat",
+    "Rewake Premium Water Enquiry",
+    "Beverage Supplier Gujarat",
+    "Bistar Customer Support",
+  ],
+
+  alternates: {
+    canonical: "/contact",
+  },
+
+  openGraph: {
+    title: "Contact Us | Bistar Beverages Pvt. Ltd.",
+    description:
+      "Contact Bistar Beverages for product enquiries and business opportunities in Gujarat.",
+    url: "https://bistarwater.com/contact",
+    siteName: "Bistar Water",
+    type: "website",
+  },
 };
+
 
 const mapSrc =
   "https://www.google.com/maps?q=22.1750269,70.6765034&z=17&output=embed";

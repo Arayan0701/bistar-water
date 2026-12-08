@@ -5,11 +5,36 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import { SectionHeading } from "@/components/ui/Reveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
+
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Our Products | Bistar, Rewake Premium Water",
   description:
-    "Bistar Water, Rewake Premium Drinking Water, and Max Beverages — packaged drinking water, sodas, juices and flavourful drinks.",
+    "Explore Bistar Water and Rewake Premium Water by Bistar Beverages Pvt. Ltd. Discover our packaged drinking water and premium hydration collection from Gujarat, India.",
+
+  keywords: [
+    "Bistar Water Products",
+    "Rewake Premium Water",
+    "Bistar Drinking Water",
+    "Premium Packaged Drinking Water",
+    "Bistar Beverages Products",
+    "Drinking Water Gujarat",
+    "Water Bottles Rajkot",
+  ],
+
+  alternates: {
+    canonical: "/products",
+  },
+
+  openGraph: {
+    title: "Our Products | Bistar Water",
+    description:
+      "Discover Bistar Water and Rewake Premium Water. Explore the product collection by Bistar Beverages Pvt. Ltd.",
+    url: "https://bistarwater.com/products",
+    siteName: "Bistar Water",
+    type: "website",
+  },
 };
+
 
 export default function ProductsPage() {
   const bistar = products[0];
