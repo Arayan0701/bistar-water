@@ -16,7 +16,7 @@ export function CompanyIntro() {
         <Reveal delay={80}>
           <p className="max-w-2xl text-lg leading-8 text-ink-soft">{aboutHome.copy}</p>
           <Link href="/about" className="mt-8 inline-flex text-sm tracking-[0.16em] uppercase text-bistar">
-            Our story
+
           </Link>
         </Reveal>
       </div>
