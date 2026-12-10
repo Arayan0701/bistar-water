@@ -44,3 +44,5 @@ next-env.d.ts
 /data/cms.json
 /public/documents/uploads/
 /tmp-pdf-extract/
+
+/generated/prisma
