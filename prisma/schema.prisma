@@ -1,0 +1,301 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum ProductType {
+  REGULAR
+  CUSTOM
+}
+
+enum LocationCode {
+  CHIBHDA
+  RAJKOT
+}
+
+enum UserRole {
+  ADMIN
+  CHIBHDA_STAFF
+  RAJKOT_STAFF
+  PRODUCTION_VIEWER
+}
+
+enum TransferStatus {
+  DISPATCHED
+  RECEIVED
+  MISMATCH_PENDING
+  APPROVED_WITH_DIFFERENCE
+  CANCELLED
+}
+
+enum StockMovementType {
+  OPENING
+  PRODUCTION
+  TRANSFER_OUT
+  TRANSFER_IN
+  SALE
+  ADJUSTMENT
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  username     String   @unique
+  passwordHash String
+  role         UserRole @default(ADMIN)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  productionEntries ProductionEntry[]
+  salesEntries      SalesEntry[]
+  dispatchedTransfers StockTransfer[] @relation("DispatchedBy")
+  receivedTransfers   StockTransfer[] @relation("ReceivedBy")
+  approvedTransfers   StockTransfer[] @relation("ApprovedBy")
+  stockMovements     StockMovement[]
+  auditLogs           AuditLog[]
+}
+
+model Customer {
+  id          String   @id @default(cuid())
+  companyName String
+  contactName String?
+  phone       String?
+  email       String?
+  address     String?
+  logoUrl     String?
+  notes       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products Product[]
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  brand       String?
+  productType ProductType @default(REGULAR)
+  customerId  String?
+  imageUrl    String?
+  description String?
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  customer  Customer?       @relation(fields: [customerId], references: [id])
+  variants  ProductVariant[]
+
+  @@index([customerId])
+  @@index([productType])
+}
+
+model ProductVariant {
+  id          String   @id @default(cuid())
+  productId   String
+  sku         String   @unique
+  bottleSize  String
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  product              Product              @relation(fields: [productId], references: [id])
+  packingConfigurations PackingConfiguration[]
+  inventoryBalances    InventoryBalance[]
+  productionEntries    ProductionEntry[]
+  salesEntries         SalesEntry[]
+  transfers            StockTransfer[]
+  stockMovements       StockMovement[]
+  dailyClosings        DailyClosing[]
+
+  @@index([productId])
+}
+
+model PackingConfiguration {
+  id                String   @id @default(cuid())
+  variantId         String
+  version           Int
+  bottlesPerCarton  Int
+  effectiveFrom     DateTime @default(now())
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+
+  variant ProductVariant @relation(fields: [variantId], references: [id])
+
+  @@unique([variantId, version])
+  @@index([variantId, isActive])
+}
+
+model Location {
+  id        String       @id @default(cuid())
+  code      LocationCode @unique
+  name      String
+  address   String?
+  isActive  Boolean      @default(true)
+  createdAt DateTime     @default(now())
+
+  inventoryBalances InventoryBalance[]
+  productionEntries ProductionEntry[]
+  salesEntries      SalesEntry[]
+  outgoingTransfers StockTransfer[] @relation("TransferFrom")
+  incomingTransfers StockTransfer[] @relation("TransferTo")
+  stockMovements    StockMovement[]
+  dailyClosings     DailyClosing[]
+}
+
+model InventoryBalance {
+  id              String   @id @default(cuid())
+  locationId      String
+  variantId       String
+  cartonsOnHand   Int      @default(0)
+  updatedAt       DateTime @updatedAt
+
+  location Location       @relation(fields: [locationId], references: [id])
+  variant  ProductVariant @relation(fields: [variantId], references: [id])
+
+  @@unique([locationId, variantId])
+}
+
+model ProductionEntry {
+  id                       String   @id @default(cuid())
+  locationId               String
+  variantId                String
+  quantityCartons          Int
+  bottlesPerCartonSnapshot Int
+  productionDate           DateTime @db.Date
+  notes                    String?
+  createdById              String?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @default(now()) @updatedAt
+
+  location Location       @relation(fields: [locationId], references: [id])
+  variant  ProductVariant @relation(fields: [variantId], references: [id])
+  createdBy User?         @relation(fields: [createdById], references: [id])
+
+  @@index([locationId, productionDate])
+  @@index([variantId, productionDate])
+}
+
+model SalesEntry {
+  id                       String   @id @default(cuid())
+  locationId               String
+  variantId                String
+  quantityCartons          Int
+  bottlesPerCartonSnapshot Int
+  saleDate                 DateTime @db.Date
+  customerName             String?
+  invoiceNumber            String?
+  notes                    String?
+  createdById              String?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  location  Location       @relation(fields: [locationId], references: [id])
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  createdBy User?          @relation(fields: [createdById], references: [id])
+
+  @@index([locationId, saleDate])
+  @@index([variantId, saleDate])
+}
+
+model StockTransfer {
+  id                       String         @id @default(cuid())
+  transferNumber           String         @unique
+  variantId                String
+  fromLocationId           String
+  toLocationId             String
+  dispatchedCartons        Int
+  receivedCartons          Int?
+  bottlesPerCartonSnapshot Int
+  status                   TransferStatus @default(DISPATCHED)
+  dispatchDate             DateTime       @default(now())
+  receiptDate              DateTime?
+  discrepancyNote          String?
+  approvalNote             String?
+  dispatchedById           String?
+  receivedById             String?
+  approvedById             String?
+  createdAt                DateTime       @default(now())
+  updatedAt                DateTime       @updatedAt
+
+  variant       ProductVariant @relation(fields: [variantId], references: [id])
+  fromLocation  Location       @relation("TransferFrom", fields: [fromLocationId], references: [id])
+  toLocation    Location       @relation("TransferTo", fields: [toLocationId], references: [id])
+  dispatchedBy  User?          @relation("DispatchedBy", fields: [dispatchedById], references: [id])
+  receivedBy    User?           @relation("ReceivedBy", fields: [receivedById], references: [id])
+  approvedBy   User?           @relation("ApprovedBy", fields: [approvedById], references: [id])
+
+  @@index([status])
+  @@index([dispatchDate])
+  @@index([variantId])
+}
+
+model StockMovement {
+  id                       String            @id @default(cuid())
+  locationId               String
+  variantId                String
+  movementType             StockMovementType
+  quantityChange           Int
+  bottlesPerCartonSnapshot Int
+  referenceType            String?
+  referenceId              String?
+  notes                    String?
+  createdById              String?
+  createdAt                DateTime          @default(now())
+
+  location  Location       @relation(fields: [locationId], references: [id])
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  createdBy User?          @relation(fields: [createdById], references: [id])
+
+  @@index([locationId, createdAt])
+  @@index([variantId, createdAt])
+  @@index([referenceType, referenceId])
+}
+
+model DailyClosing {
+  id               String   @id @default(cuid())
+  locationId       String
+  variantId        String
+  closingDate      DateTime @db.Date
+  openingCartons   Int
+  productionCartons Int     @default(0)
+  transferInCartons Int     @default(0)
+  transferOutCartons Int    @default(0)
+  salesCartons     Int      @default(0)
+  closingCartons   Int
+  isFinalized      Boolean  @default(false)
+  finalizedAt      DateTime?
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  location Location       @relation(fields: [locationId], references: [id])
+  variant  ProductVariant @relation(fields: [variantId], references: [id])
+
+  @@unique([locationId, variantId, closingDate])
+  @@index([closingDate])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String
+  action     String
+  entityType String
+  entityId   String
+  beforeData Json?
+  afterData  Json?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual, randomBytes, scryptSync } from "crypto";
 import { cookies } from "next/headers";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
 import path from "path";
+import { prisma } from "@/lib/prisma";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const CMS_PATH = path.join(DATA_DIR, "cms.json");
@@ -128,40 +129,104 @@ export function verifyPassword(password: string) {
   const expected = adminPassword();
   const a = Buffer.from(password);
   const b = Buffer.from(expected);
+
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
 }
 
-export function createSessionToken() {
-  const payload = `${Date.now()}.${randomBytes(8).toString("hex")}`;
-  const sig = createHmac("sha256", secret()).update(payload).digest("hex");
-  return `${payload}.${sig}`;
-}
-
-export function verifySessionToken(token: string | undefined) {
-  if (!token) return false;
-  const parts = token.split(".");
-  if (parts.length !== 3) return false;
-  const [ts, nonce, sig] = parts;
-  const payload = `${ts}.${nonce}`;
-  const expected = createHmac("sha256", secret()).update(payload).digest("hex");
-  try {
-    return timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
-  } catch {
-    return false;
-  }
-}
-
-export async function isAdminAuthenticated() {
-  const jar = await cookies();
-  return verifySessionToken(jar.get(COOKIE)?.value);
-}
-
-export { COOKIE as ADMIN_COOKIE };
-
-/** Hash helper kept for future password hashing upgrades */
 export function hashPassword(password: string) {
   const salt = randomBytes(16).toString("hex");
   const hash = scryptSync(password, salt, 64).toString("hex");
   return `${salt}:${hash}`;
 }
+
+export function verifyHashedPassword(password: string, storedHash: string) {
+  const [salt, hash] = storedHash.split(":");
+  if (!salt || !hash) return false;
+
+  const actual = scryptSync(password, salt, 64);
+  const expected = Buffer.from(hash, "hex");
+
+  if (actual.length !== expected.length) return false;
+  return timingSafeEqual(actual, expected);
+}
+
+type SessionPayload = {
+  userId: string;
+  expiresAt: number;
+};
+
+function signPayload(payload: string) {
+  return createHmac("sha256", secret()).update(payload).digest("hex");
+}
+
+export function createSessionToken(userId: string) {
+  const payload: SessionPayload = {
+    userId,
+    expiresAt: Date.now() + 12 * 60 * 60 * 1000,
+  };
+
+  const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  return `${encoded}.${signPayload(encoded)}`;
+}
+
+function readSessionToken(token?: string): SessionPayload | null {
+  if (!token) return null;
+
+  const [encoded, signature] = token.split(".");
+  if (!encoded || !signature) return null;
+
+  const expected = signPayload(encoded);
+  const a = Buffer.from(signature);
+  const b = Buffer.from(expected);
+
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+
+  try {
+    const payload = JSON.parse(
+      Buffer.from(encoded, "base64url").toString("utf8")
+    ) as SessionPayload;
+
+    if (!payload.userId || !payload.expiresAt || payload.expiresAt < Date.now()) {
+      return null;
+    }
+
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+export function verifySessionToken(token: string | undefined) {
+  return readSessionToken(token) !== null;
+}
+
+export async function getCurrentUser() {
+  const jar = await cookies();
+  const session = readSessionToken(jar.get(COOKIE)?.value);
+
+  if (!session) return null;
+
+  const user = await prisma.user.findUnique({
+    where: { id: session.userId },
+    select: {
+      id: true,
+      name: true,
+      username: true,
+      role: true,
+      isActive: true,
+    },
+  });
+
+  if (!user || !user.isActive) return null;
+
+  return user;
+}
+
+// Existing CMS write APIs: only Main Admin can access.
+export async function isAdminAuthenticated() {
+  const user = await getCurrentUser();
+  return user?.role === "ADMIN";
+}
+
+export { COOKIE as ADMIN_COOKIE };
