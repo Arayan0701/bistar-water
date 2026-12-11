@@ -100,6 +100,12 @@ export default function ProductsPanel({
 
     useEffect(() => {
         void loadProducts();
+
+        const interval = window.setInterval(() => {
+            void loadProducts();
+        }, 5000);
+
+        return () => window.clearInterval(interval);
     }, [loadProducts]);
 
     function updateVariant(
