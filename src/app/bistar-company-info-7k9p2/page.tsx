@@ -40,17 +40,43 @@ const clientLogoRows = [
     clientLogos.slice(12, 18),
 ];
 
-// Bistar values and sustainability initiatives.
-// These are original visual marks, not official Government
-// of India or certification logos.
+// Bistar Values & Initiatives
 const initiativeLogos = [
-    { logo: "/images/initiatives/swachh-bharat-mission.png" },
-    { logo: "/images/initiatives/make-in-india.jpg" },
-    { logo: "/images/initiatives/recyclable-packaging.jpg" },
-    { logo: "/images/initiatives/save-water.jpg" },
-    { logo: "/images/initiatives/save-environment.png" },
-    { logo: "/images/initiatives/reduce-plastic-waste.png" },
-    { logo: "/images/initiatives/responsible-manufacturing.png" },
+    {
+        name: "Swachh Bharat Mission",
+        describe: "Promoting cleanliness and a healthier India.",
+        logo: "/images/initiatives/swachh-bharat-mission.png",
+    },
+    {
+        name: "Make in India",
+        describe: "Supporting Indian manufacturing and innovation.",
+        logo: "/images/initiatives/make-in-india.png",
+    },
+    {
+        name: "Recyclable Packaging",
+        describe: "Encouraging responsible and recyclable packaging.",
+        logo: "/images/initiatives/recyclable-packaging.png",
+    },
+    {
+        name: "Save Water",
+        describe: "Conserving water for a sustainable future.",
+        logo: "/images/initiatives/save-water.png",
+    },
+    {
+        name: "Save Environment",
+        describe: "Protecting nature for future generations.",
+        logo: "/images/initiatives/save-environment.png",
+    },
+    {
+        name: "Reduce Plastic Waste",
+        describe: "Reducing plastic waste and promoting responsibility.",
+        logo: "/images/initiatives/reduce-plastic-waste.png",
+    },
+    {
+        name: "Responsible Manufacturing",
+        describe: "Committed to quality and responsible production.",
+        logo: "/images/initiatives/responsible-manufacturing.png",
+    },
 ];
 
 const initiativeLogoRows = [
@@ -66,11 +92,8 @@ export default function QRPage() {
 
                 <div className="pointer-events-none absolute inset-0" aria-hidden>
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_72%_62%_at_73%_45%,rgba(216,8,128,.13),transparent_72%)]" />
-
                     <div className="absolute -left-32 -top-28 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(216,8,128,.08),transparent_70%)] blur-2xl" />
-
                     <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-paper-2 via-paper-2/45 to-transparent" />
-
                     <div className="absolute bottom-[13%] left-1/2 h-px w-[min(76%,820px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-ink/12 to-transparent" />
                 </div>
 
@@ -78,7 +101,6 @@ export default function QRPage() {
 
                     <Reveal>
                         <div className="max-w-xl">
-
                             <p className="eyebrow">
                                 <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-bistar align-middle" />
                                 Welcome to Bistar
@@ -111,12 +133,10 @@ export default function QRPage() {
                                 <span className="h-px w-10 bg-bistar" />
                                 Bistar Beverages Pvt. Ltd. · Gujarat, India
                             </div>
-
                         </div>
                     </Reveal>
 
                     {/* HERO PRODUCT */}
-
                     <Reveal delay={120}>
                         <div className="relative mx-auto flex h-[52vh] w-full max-w-xl items-end justify-center lg:h-[66vh]">
 
@@ -147,7 +167,6 @@ export default function QRPage() {
                             <div className="absolute bottom-7 right-1 rounded-full border border-white/70 bg-white/75 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-soft shadow-lg backdrop-blur-md">
                                 Pure by nature
                             </div>
-
                         </div>
                     </Reveal>
 
@@ -155,7 +174,6 @@ export default function QRPage() {
             </section>
 
             {/* COMPANY INFORMATION */}
-
             <section
                 id="company-information"
                 className="bg-paper py-[var(--section-y)]"
@@ -199,7 +217,6 @@ export default function QRPage() {
                     </Reveal>
 
                     {/* MANUFACTURER AND FSSAI */}
-
                     <Reveal delay={80}>
                         <div className="grid gap-10 py-12 md:grid-cols-2 md:gap-16">
 
@@ -250,7 +267,6 @@ export default function QRPage() {
                     </Reveal>
 
                     {/* QUALITY AND CONTACT */}
-
                     <Reveal delay={120}>
                         <div className="grid gap-10 border-t border-ink/10 py-12 md:grid-cols-2 md:gap-16">
 
@@ -324,12 +340,10 @@ export default function QRPage() {
             </section>
 
             {/* BISTAR VALUES & SUSTAINABILITY INITIATIVES */}
-
             <section className="overflow-hidden border-t border-ink/8 bg-paper py-[var(--section-y)]">
 
                 <div className="container-page">
                     <Reveal>
-
                         <p className="eyebrow">
                             Our values & initiatives
                         </p>
@@ -342,15 +356,11 @@ export default function QRPage() {
                             A showcase of the values Bistar supports — responsible packaging,
                             water conservation and care for our surroundings.
                         </p>
-
                     </Reveal>
                 </div>
 
                 {/* INITIATIVES MARQUEE */}
-
                 <div className="relative mt-10 space-y-5">
-
-                    {/* LEFT AND RIGHT GRADIENT */}
 
                     <div
                         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-paper to-transparent md:w-36"
@@ -363,9 +373,7 @@ export default function QRPage() {
                     />
 
                     {initiativeLogoRows.map((row, rowIndex) => {
-
                         const isReverse = rowIndex % 2 === 1;
-
                         const items = [...row, ...row, ...row];
 
                         return (
@@ -373,7 +381,6 @@ export default function QRPage() {
                                 key={rowIndex}
                                 className="marquee-row flex overflow-hidden py-2"
                             >
-
                                 <div
                                     className={
                                         isReverse
@@ -381,32 +388,18 @@ export default function QRPage() {
                                             : "animate-marquee-left flex shrink-0 items-center gap-6 pr-6"
                                     }
                                 >
-
                                     {items.map((item, idx) => (
-
                                         <div
                                             key={`${item.logo}-${idx}`}
-                                            className="group flex h-[220px] min-w-[250px] shrink-0 flex-col items-center justify-between rounded-2xl border border-ink/8 bg-paper-2 px-5 py-4 transition duration-300 hover:-translate-y-1 hover:border-bistar/30 hover:bg-white hover:shadow-[0_16px_38px_rgba(17,17,17,0.09)] sm:min-w-[280px]"
+                                            className="group flex h-[260px] min-w-[250px] shrink-0 flex-col items-center justify-between rounded-2xl border border-ink/8 bg-paper-2 px-5 py-5 transition duration-300 hover:-translate-y-1 hover:border-bistar/30 hover:bg-white hover:shadow-[0_16px_38px_rgba(17,17,17,0.09)] sm:min-w-[280px]"
                                         >
 
-                                            {/* TOP SPACING */}
-
-                                            <div className="flex min-h-[30px] w-full items-center justify-center">
-                                                <span
-                                                    className="text-[10px] text-ink/35"
-                                                    aria-hidden
-                                                >
-                                                    •
-                                                </span>
-                                            </div>
-
-                                            {/* FULL IMAGE DISPLAY */}
-
-                                            <div className="relative flex h-[160px] min-h-0 w-full items-center justify-center overflow-hidden px-2">
+                                            {/* LOGO */}
+                                            <div className="relative flex h-[160px] w-full items-center justify-center overflow-hidden px-2">
 
                                                 <Image
                                                     src={item.logo}
-                                                    alt="Bistar values and initiatives"
+                                                    alt={item.name}
                                                     fill
                                                     unoptimized
                                                     sizes="280px"
@@ -415,29 +408,32 @@ export default function QRPage() {
 
                                             </div>
 
+                                            {/* NAME AND DESCRIPTION */}
+                                            <div className="w-full text-center">
+                                                <h3 className="text-sm font-semibold leading-5 text-ink">
+                                                    {item.name}
+                                                </h3>
+
+                                                <p className="mt-1.5 text-xs leading-5 text-ink-soft">
+                                                    {item.describe}
+                                                </p>
+                                            </div>
+
                                         </div>
-
                                     ))}
-
                                 </div>
-
                             </div>
                         );
-
                     })}
 
                 </div>
-
             </section>
 
             {/* TRUSTED CLIENTS */}
-
             <section className="overflow-hidden border-t border-ink/8 bg-paper-2 py-[var(--section-y)]">
 
                 <div className="container-page">
-
                     <Reveal>
-
                         <p className="eyebrow">
                             Trusted by
                         </p>
@@ -449,13 +445,10 @@ export default function QRPage() {
                         <p className="mt-5 max-w-2xl text-ink-soft">
                             A selection of organisations that rely on Bistar Beverages.
                         </p>
-
                     </Reveal>
-
                 </div>
 
                 {/* CLIENT LOGO MARQUEE */}
-
                 <div className="relative mt-12 space-y-5">
 
                     <div
@@ -469,18 +462,14 @@ export default function QRPage() {
                     />
 
                     {clientLogoRows.map((row, rowIndex) => {
-
                         const isReverse = rowIndex % 2 === 1;
-
                         const items = [...row, ...row];
 
                         return (
-
                             <div
                                 key={rowIndex}
                                 className="marquee-row flex overflow-hidden py-1"
                             >
-
                                 <div
                                     className={
                                         isReverse
@@ -488,16 +477,12 @@ export default function QRPage() {
                                             : "animate-marquee-left flex shrink-0 items-center gap-6 pr-6"
                                     }
                                 >
-
                                     {items.map((client, idx) => (
-
                                         <div
                                             key={`${client.name}-${idx}`}
                                             className="flex h-32 min-w-[240px] items-center justify-center rounded-2xl border border-ink/8 bg-paper px-5 py-4 shadow-[0_8px_24px_rgba(17,17,17,0.04)] transition duration-300 hover:border-bistar/30 hover:shadow-[0_12px_32px_rgba(17,17,17,0.08)] sm:min-w-[260px]"
                                         >
-
                                             <div className="relative h-24 w-52">
-
                                                 <Image
                                                     src={client.logo}
                                                     alt={client.name}
@@ -506,30 +491,20 @@ export default function QRPage() {
                                                     className="object-contain"
                                                     sizes="208px"
                                                 />
-
                                             </div>
-
                                         </div>
-
                                     ))}
-
                                 </div>
-
                             </div>
-
                         );
-
                     })}
-
                 </div>
-
             </section>
 
             {/* FOOTER - CURRENTLY DISABLED */}
 
             {/*
             <footer className="relative overflow-hidden bg-[#171217] text-white">
-
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-bistar/25 to-transparent" />
 
                 <div className="container-page relative grid gap-8 py-12 md:grid-cols-[1fr_auto] md:items-end">
@@ -549,7 +524,6 @@ export default function QRPage() {
                     </div>
 
                     <div className="flex flex-wrap gap-5 text-xs font-medium uppercase tracking-[0.15em] text-white/65">
-
                         <Link href="https://bistarwater.com" className="transition hover:text-white">
                             Main Website ↗
                         </Link>
@@ -561,7 +535,6 @@ export default function QRPage() {
                         <a href="#company-information" className="transition hover:text-white">
                             Company Info ↑
                         </a>
-
                     </div>
 
                     <div className="border-t border-white/15 pt-5 text-xs text-white/40 md:col-span-2">
@@ -569,7 +542,6 @@ export default function QRPage() {
                     </div>
 
                 </div>
-
             </footer>
             */}
 
