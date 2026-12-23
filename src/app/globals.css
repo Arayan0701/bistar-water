@@ -665,7 +665,7 @@ textarea {
 /* TABLET */
 @media (max-width: 1024px) {
   .india-skyline {
-    height: 120px;
+    height: 140px;
   }
 
   .india-skyline-group img {
@@ -676,7 +676,7 @@ textarea {
 /* MOBILE */
 @media (max-width: 768px) {
   .india-skyline {
-    height: 95px;
+    height: 120px;
   }
 
   .india-skyline-group img {
