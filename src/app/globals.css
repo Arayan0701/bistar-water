@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Surfaces — quiet, premium */
+  /* Surfaces */
   --paper: #ffffff;
   --paper-2: #f7f7f8;
   --ink: #111111;
@@ -10,7 +10,7 @@
   --line: rgba(17, 17, 17, 0.1);
   --foam: #ffffff;
 
-  /* Brand tokens only */
+  /* Brand colors */
   --bistar: #d80880;
   --bistar-deep: #a60663;
   --bistar-soft: #fce8f3;
@@ -18,7 +18,7 @@
   --rewake-deep: #007a40;
   --rewake-soft: #e8f8f0;
 
-  /* Neutral system — Max stays restrained */
+  /* Neutral */
   --max: #111111;
   --max-deep: #000000;
 
@@ -44,6 +44,10 @@
   --font-serif: var(--font-fredoka);
   --font-display: var(--font-fredoka);
 }
+
+/* ==========================================
+   GLOBAL SETTINGS
+========================================== */
 
 * {
   box-sizing: border-box;
@@ -79,10 +83,7 @@ img {
   background-color: transparent;
 }
 
-.font-serif {
-  font-family: var(--font-fredoka), system-ui, sans-serif;
-}
-
+.font-serif,
 .font-display {
   font-family: var(--font-fredoka), system-ui, sans-serif;
 }
@@ -120,6 +121,18 @@ h2,
   text-transform: uppercase;
   color: var(--muted);
 }
+
+.eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* ==========================================
+   GENERAL ANIMATIONS
+========================================== */
 
 @keyframes floatGentle {
 
@@ -175,6 +188,10 @@ h2,
   animation: rippleExpand 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* ==========================================
+   MARQUEE ANIMATIONS
+========================================== */
+
 @keyframes marqueeLeft {
   0% {
     transform: translateX(0%);
@@ -208,24 +225,9 @@ h2,
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-  .animate-float,
-  .animate-pulse-glow,
-  .animate-ripple,
-  .animate-marquee-left,
-  .animate-marquee-right {
-    animation: none !important;
-  }
-}
-
-.eyebrow::before {
-  content: "";
-  width: 1.5rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.55;
-}
+/* ==========================================
+   BUTTONS
+========================================== */
 
 .magnetic {
   display: inline-flex;
@@ -238,7 +240,10 @@ h2,
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
-  transition: transform 0.4s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease),
+  transition:
+    transform 0.4s var(--ease),
+    background 0.3s var(--ease),
+    color 0.3s var(--ease),
     border-color 0.3s var(--ease);
 }
 
@@ -284,6 +289,10 @@ h2,
   outline-offset: 3px;
 }
 
+/* ==========================================
+   PAGE TRANSITIONS
+========================================== */
+
 .page-enter {
   animation: pagein 0.45s var(--ease) both;
 }
@@ -298,13 +307,22 @@ h2,
   }
 }
 
+/* ==========================================
+   PRODUCT CARDS
+========================================== */
+
 .product-card {
   --rx: 0deg;
   --ry: 0deg;
+
   transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
   transition: transform 0.45s var(--ease);
 }
+
+/* ==========================================
+   HERO
+========================================== */
 
 .hero-light {
   position: absolute;
@@ -315,6 +333,10 @@ h2,
       transparent 55%);
 }
 
+/* ==========================================
+   LOADER
+========================================== */
+
 .loader {
   position: fixed;
   inset: 0;
@@ -323,7 +345,9 @@ h2,
   color: var(--ink);
   display: grid;
   place-items: center;
-  transition: opacity 0.6s var(--ease), visibility 0.6s var(--ease);
+  transition:
+    opacity 0.6s var(--ease),
+    visibility 0.6s var(--ease);
 }
 
 .loader.is-done {
@@ -384,16 +408,27 @@ h2,
   }
 }
 
+/* ==========================================
+   WATER EFFECTS
+========================================== */
+
 .water-caustic {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 40% 20% at 20% 80%,
+  background:
+    radial-gradient(ellipse 40% 20% at 20% 80%,
       color-mix(in srgb, var(--bistar) 8%, transparent),
       transparent 55%),
-    radial-gradient(ellipse 28% 16% at 80% 70%, rgba(255, 255, 255, 0.06), transparent 55%);
+    radial-gradient(ellipse 28% 16% at 80% 70%,
+      rgba(255, 255, 255, 0.06),
+      transparent 55%);
   mix-blend-mode: soft-light;
 }
+
+/* ==========================================
+   PRODUCT STAGE
+========================================== */
 
 .product-stage {
   background: var(--paper-2);
@@ -413,6 +448,10 @@ h2,
       transparent 55%);
 }
 
+/* ==========================================
+   GRAIN EFFECT
+========================================== */
+
 .grain {
   pointer-events: none;
   position: fixed;
@@ -422,6 +461,10 @@ h2,
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
 }
+
+/* ==========================================
+   CUSTOM CURSOR
+========================================== */
 
 .cursor-dot {
   position: fixed;
@@ -447,7 +490,10 @@ h2,
   pointer-events: none;
   z-index: 99;
   transform: translate(-50%, -50%);
-  transition: width 0.25s var(--ease), height 0.25s var(--ease), border-color 0.25s var(--ease);
+  transition:
+    width 0.25s var(--ease),
+    height 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 
 .cursor-ring.is-hover {
@@ -455,6 +501,10 @@ h2,
   height: 64px;
   border-color: var(--bistar);
 }
+
+/* ==========================================
+   FORMS
+========================================== */
 
 input,
 textarea {
@@ -478,6 +528,10 @@ textarea {
   min-height: 140px;
   resize: vertical;
 }
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 .skip-link {
   position: absolute;
@@ -505,6 +559,10 @@ textarea {
   border: 0;
 }
 
+/* ==========================================
+   GENERAL MARQUEE
+========================================== */
+
 .marquee-track {
   display: flex;
   width: max-content;
@@ -521,25 +579,9 @@ textarea {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .cursor-dot,
-  .cursor-ring,
-  .grain {
-    display: none !important;
-  }
-}
+/* ==========================================
+   RESPONSIVE SETTINGS
+========================================== */
 
 @media (max-width: 768px) {
 
@@ -550,5 +592,105 @@ textarea {
 
   .container-page {
     width: min(1120px, calc(100% - 1.5rem));
+  }
+}
+
+/* ==========================================
+   BISTAR FIXED BOTTOM TRANSPARENT SKYLINE
+========================================== */
+
+.india-skyline {
+  position: fixed !important;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 150px;
+  margin: 0 !important;
+  padding: 0;
+  overflow: hidden;
+  line-height: 0;
+
+  /* Completely transparent */
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  z-index: 9990;
+  pointer-events: none;
+}
+
+.india-skyline-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  height: 100%;
+  background: transparent !important;
+  animation: bistarSkylineMove 65s linear infinite;
+  will-change: transform;
+}
+
+.india-skyline-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  height: 100%;
+  width: max-content;
+  background: transparent !important;
+}
+
+.india-skyline-group img {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  height: 95px;
+  object-fit: contain;
+  object-position: bottom;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+@keyframes bistarSkylineMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .india-skyline {
+    height: 120px;
+  }
+
+  .india-skyline-group img {
+    height: 155px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .india-skyline {
+    height: 95px;
+  }
+
+  .india-skyline-group img {
+    height: 125px;
+  }
+
+  .india-skyline-track {
+    animation-duration: 45s;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .india-skyline-track {
+    animation: none !important;
   }
 }

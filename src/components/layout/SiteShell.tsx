@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { IndiaSkylineSlider } from "@/components/layout/IndiaSkylineSlider";
 import { StayFreshLoader } from "@/components/ui/StayFreshLoader";
 
 export function SiteShell({
@@ -30,27 +31,39 @@ export function SiteShell({
   // ADMIN PAGES
   if (isAdmin) {
     return (
-      <main id="main" className="flex-1">
-        {children}
-      </main>
+      <>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+
+        <IndiaSkylineSlider />
+      </>
     );
   }
 
   // DISTRIBUTOR PAGES
   if (isDistributor) {
     return (
-      <main id="main" className="flex-1">
-        {children}
-      </main>
+      <>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+
+        <IndiaSkylineSlider />
+      </>
     );
   }
 
-  // GAME PAGE - FULL SCREEN
+  // GAME PAGE
   if (isGame) {
     return (
-      <main id="main" className="flex-1">
-        {children}
-      </main>
+      <>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+
+        <IndiaSkylineSlider />
+      </>
     );
   }
 
@@ -66,6 +79,8 @@ export function SiteShell({
       <main id="main" className="flex-1">
         {children}
       </main>
+
+      <IndiaSkylineSlider />
 
       <Footer />
     </>
