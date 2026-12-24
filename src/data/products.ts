@@ -1,4 +1,9 @@
-export type BrandKey = "bistar" | "rewake" | "max";
+
+export type BrandKey =
+  | "bistar"
+  | "rewake"
+  | "max"
+  | "rewake-luxe";
 
 export type Product = {
   slug: string;
@@ -10,6 +15,7 @@ export type Product = {
   description: string;
   image: string;
   gallery?: string[];
+  gallerySizes?: string[];
   aka?: string;
   accent: string;
   ingredients?: string[];
@@ -34,6 +40,7 @@ export const brands: Record<
     summary:
       "Pure, refreshing packaged drinking water designed to keep you hydrated throughout the day.",
   },
+
   rewake: {
     name: "Rewake",
     tagline: "Premium Drinking Water",
@@ -42,6 +49,7 @@ export const brands: Record<
     summary:
       "Rewake Premium Drinking Water is crafted for purity, freshness, and everyday wellness. Enriched with minerals and alkaline pH for a smooth, balanced taste.",
   },
+
   max: {
     name: "Max",
     tagline: "Soft Drinks & Juices",
@@ -50,27 +58,102 @@ export const brands: Record<
     summary:
       "Discover the bold and refreshing world of Max Beverages with premium sodas, juices, and flavorful drinks.",
   },
+
+  "rewake-luxe": {
+    name: "Rewake Luxe",
+    tagline: "Premium Drinking Water in Glass Bottle",
+    logo: "/images/logos/rewake-luxe.png",
+    href: "/products/rewake-luxe",
+    summary:
+      "Rewake Luxe is premium drinking water presented in an elegant glass bottle, designed for luxury hotels, fine-dining restaurants, premium cafés, and special occasions.",
+  },
 };
 
 export const products: Product[] = [
+  // --------------------------------------------------
+  // BISTAR PRODUCTS
+  // --------------------------------------------------
+
   {
     slug: "bistar-water",
     name: "Bistar Drinking Water",
     brand: "bistar",
     category: "water",
     categoryLabel: "Packaged Drinking Water",
-    sizes: ["200 ml", "500 ml", "1 ltr", "2 ltr"],
+    sizes: ["200 ml", "500 ml", "1 ltr"],
     description:
       "Bistar Water is pure, refreshing packaged drinking water designed to keep you hydrated throughout the day. Carefully processed and hygienically packed, it delivers crisp taste and consistent quality in every sip. Perfect for daily consumption, travel, events, and on-the-go refreshment, Bistar Water ensures freshness you can trust, anytime, anywhere.",
     image: "/images/products/bistar-normal.png",
     gallery: [
       "/images/products/bistar-normal.png",
       "/images/products/bistar-500ml.png",
-      "/images/products/Bistar-1l.png"
-      // "/images/products/bistar-premium.png",
+      "/images/products/Bistar-1l.png",
     ],
     accent: "#d80880",
   },
+
+  {
+    slug: "bistar-pro",
+    name: "Bistar Pro",
+    brand: "bistar",
+    category: "water",
+    categoryLabel: "Packaged Drinking Water",
+    sizes: ["200 ml", "500 ml", "1 ltr"],
+    description:
+      "Bistar Pro is premium packaged drinking water crafted to deliver purity, freshness, and reliable quality in every sip. Carefully processed and hygienically packed, it offers a refreshing hydration experience with consistent taste and high-quality standards. Ideal for corporate events, weddings, celebrations, hospitality, and everyday use, Bistar Pro adds a touch of premium freshness to every occasion.",
+    image: "/images/products/bistar-premium.png",
+    gallery: [
+      "/images/products/bistar-premium.png",
+      "/images/products/bistar-premium-500.png",
+    ],
+    accent: "#d80880",
+  },
+
+  // --------------------------------------------------
+  // REWAKE PRODUCTS
+  // --------------------------------------------------
+
+  {
+    slug: "rewake",
+    name: "Rewake Premium Drinking Water",
+    brand: "rewake",
+    category: "water",
+    categoryLabel: "Premium Drinking Water",
+    sizes: ["200 ml", "500 ml", "1 ltr"],
+    description:
+      "Rewake is refreshing packaged drinking water designed to keep you hydrated with purity, freshness, and great taste. Carefully processed and hygienically packed, it delivers clean and crisp hydration you can enjoy throughout the day. Perfect for restaurants, cafés, offices, travel, events, and daily consumption, Rew@ke brings trusted quality and refreshing moments wherever life takes you.",
+    image: "/images/products/rewake-hero.png",
+    gallery: [
+      "/images/products/rewake-hero.png",
+      "/images/products/rewake-1l.png",
+    ],
+    accent: "#00a858",
+  },
+
+  // --------------------------------------------------
+  // REWAKE LUXE - GLASS BOTTLE
+  // --------------------------------------------------
+
+  {
+    slug: "rewake-luxe",
+    name: "Rewake Luxe",
+    brand: "rewake-luxe",
+    category: "water",
+    categoryLabel: "Premium Drinking Water in Glass Bottle",
+    sizes: ["250 ml", "750 ml"],
+    description:
+      "Rewake Luxe is premium drinking water presented in an elegant glass bottle, designed to elevate every drinking experience. Carefully processed and hygienically bottled, it delivers pure, refreshing hydration with a clean and crisp taste. Perfect for luxury hotels, fine-dining restaurants, premium cafés, corporate gatherings, and special occasions, Rewake Luxe combines quality, elegance, and sophistication in every serving.",
+    image: "/images/products/rewake-luxe.png",
+    gallery: [
+      "/images/products/rewake-luxe.png",
+      "/images/products/rewake-luxe-750.png",
+    ],
+    accent: "#00a858",
+  },
+
+  // --------------------------------------------------
+  // MAX PRODUCTS
+  // --------------------------------------------------
 
   {
     slug: "bistar-sadi-soda",
@@ -85,23 +168,7 @@ export const products: Product[] = [
     notes: ["Super Strong"],
     accent: "#111111",
   },
-  {
-    slug: "rewake",
-    name: "Rewake Premium Drinking Water",
-    brand: "rewake",
-    category: "water",
-    categoryLabel: "Premium Drinking Water",
-    sizes: ["200 ml", "500 ml", "750 ml", "1 ltr"],
-    description:
-      "Rewake Premium Drinking Water is crafted for purity, freshness, and everyday wellness. Processed through advanced purification and hygienically bottled, it delivers a crisp, clean taste with every sip. Designed for those who value quality and hydration, Rewake keeps you refreshed, recharged, and ready—anytime, anywhere.",
-    image: "/images/products/rewake-hero.png",
-    gallery: [
-      "/images/products/rewake-hero.png",
-      // "/images/products/rewake-500ml.png",
-      "/images/products/rewake-1l.png",
-    ],
-    accent: "#00a858",
-  },
+
   {
     slug: "happy-appy",
     name: "Max Happy Appy",
@@ -113,9 +180,14 @@ export const products: Product[] = [
     description:
       "Max Happy Appy (Apple) is a refreshing apple-flavoured soft drink with a smooth, fruity taste and gentle fizz. Crisp and naturally sweet, it delivers a refreshing sip that keeps you feeling fresh and happy anytime.",
     image: "/images/products/happy-appy.png",
-    ingredients: ["Carbonated water", "Sugar", "Apple juice concentrate"],
+    ingredients: [
+      "Carbonated water",
+      "Sugar",
+      "Apple juice concentrate",
+    ],
     accent: "#111111",
   },
+
   {
     slug: "coke-star",
     name: "Max Coke Star",
@@ -128,6 +200,7 @@ export const products: Product[] = [
     image: "/images/products/coke-star.png",
     accent: "#111111",
   },
+
   {
     slug: "fizzy-sprity",
     name: "Max Fizzy Sprity",
@@ -142,6 +215,7 @@ export const products: Product[] = [
     ingredients: ["Carbonated water", "Sugar", "Citric acid"],
     accent: "#111111",
   },
+
   {
     slug: "citrusy-lemon",
     name: "Max Citrusy Lemon",
@@ -155,6 +229,7 @@ export const products: Product[] = [
     image: "/images/products/citrusy-lemon.png",
     accent: "#111111",
   },
+
   {
     slug: "pure-malt",
     name: "Max Pure Malt",
@@ -168,6 +243,7 @@ export const products: Product[] = [
     image: "/images/products/pure-malt.png",
     accent: "#111111",
   },
+
   {
     slug: "poppy-orange",
     name: "Max Poppy Orange",
@@ -180,6 +256,7 @@ export const products: Product[] = [
     image: "/images/products/poppy-orange.png",
     accent: "#111111",
   },
+
   {
     slug: "kutchhi-jeera",
     name: "Max Kutchhi Jeera",
@@ -194,6 +271,7 @@ export const products: Product[] = [
     notes: ["Contains permitted natural colour"],
     accent: "#111111",
   },
+
   {
     slug: "frutico",
     name: "Max Frutico",
@@ -206,6 +284,7 @@ export const products: Product[] = [
     image: "/images/products/frutico.png",
     accent: "#111111",
   },
+
   {
     slug: "mango",
     name: "Max Mango Drink",
@@ -218,6 +297,7 @@ export const products: Product[] = [
     image: "/images/products/mango.png",
     accent: "#111111",
   },
+
   {
     slug: "limbu-soda",
     name: "Max Limbu Soda",
@@ -230,6 +310,7 @@ export const products: Product[] = [
     image: "/images/products/limbu-soda.png",
     accent: "#111111",
   },
+
   {
     slug: "pineapple",
     name: "Max Pineapple",
@@ -242,30 +323,18 @@ export const products: Product[] = [
     image: "/images/products/pineapple.png",
     accent: "#111111",
   },
-  {
-    slug: "bistar-pro",
-    name: "Bistar Pro",
-    brand: "bistar",
-    category: "water",
-    categoryLabel: "Packaged Drinking Water",
-    sizes: ["250 ml", "500 ml", "1 ltr"],
-    description:
-      "Bistar Pro is premium packaged drinking water, carefully processed and hygienically packed to deliver pure, refreshing hydration with consistent quality.",
-    image: "/images/products/bistar-premium.png",
-    gallery: [
-      "/images/products/bistar-premium.png",
-      "/images/products/bistar-premium-500.png",
-    ],
-    accent: "#d80880",
-  },
 ];
 
+// --------------------------------------------------
+// HELPER FUNCTIONS
+// --------------------------------------------------
+
 export function getProduct(slug: string) {
-  return products.find((p) => p.slug === slug);
+  return products.find((product) => product.slug === slug);
 }
 
 export function getProductsByBrand(brand: BrandKey) {
-  return products.filter((p) => p.brand === brand);
+  return products.filter((product) => product.brand === brand);
 }
 
 export const maxCategories = [

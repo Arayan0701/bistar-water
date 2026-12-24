@@ -609,12 +609,9 @@ textarea {
   padding: 0;
   overflow: hidden;
   line-height: 0;
-
-  /* Completely transparent */
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-
   z-index: 9990;
   pointer-events: none;
 }
@@ -692,5 +689,366 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .india-skyline-track {
     animation: none !important;
+  }
+}
+
+/* ==========================================
+   PREMIUM INTERACTIVE PRODUCT GALLERY
+   FIXED BOTTLE + TEXT OVERLAP
+========================================== */
+
+.product-gallery {
+  position: relative;
+  isolation: isolate;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: center;
+}
+
+.gallery-item {
+  --bottle-accent: var(--bistar);
+
+  position: relative;
+  min-width: 0;
+  height: 390px;
+  display: block;
+  cursor: pointer;
+  outline: none;
+  border-radius: 24px;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+  transition:
+    opacity 0.5s ease,
+    filter 0.5s ease,
+    transform 0.5s var(--ease),
+    background 0.5s ease;
+}
+
+/* Bottle area */
+
+.gallery-image-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  transition: width 0.55s var(--ease);
+}
+
+.gallery-bottle {
+  object-fit: contain;
+  object-position: center;
+  padding: 12px;
+  transform: scale(var(--bottle-scale, 0.84));
+  transform-origin: center center;
+  filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.14));
+  transition:
+    transform 0.55s var(--ease),
+    filter 0.5s ease;
+}
+
+/* Background glow */
+
+.gallery-glow {
+  position: absolute;
+  width: 75%;
+  height: 65%;
+  left: 12%;
+  top: 15%;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      color-mix(in srgb, var(--bottle-accent) 22%, transparent),
+      transparent 70%);
+  filter: blur(35px);
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.5s ease;
+}
+
+/* Product information */
+
+.gallery-info {
+  position: absolute;
+  top: 50%;
+  right: 3%;
+  width: 39%;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-40%);
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease,
+    transform 0.45s var(--ease);
+}
+
+.gallery-kicker {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--bottle-accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+}
+
+.gallery-info h3 {
+  color: var(--ink);
+  font-size: clamp(14px, 1.35vw, 20px);
+  line-height: 1.2;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.gallery-size {
+  margin-top: 10px;
+  color: var(--bottle-accent);
+  font-size: clamp(19px, 2vw, 30px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.gallery-description {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Default size label */
+
+.gallery-size-mobile {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+  border-radius: 30px;
+  padding: 7px 16px;
+  color: white;
+  background: var(--bottle-accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+/* ==========================================
+   DESKTOP HOVER
+========================================== */
+
+.gallery-item:hover,
+.gallery-item:focus-visible,
+.gallery-item:focus-within {
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  transform: scale(1.02);
+}
+
+/* Reserve left side for bottle */
+
+.gallery-item:hover .gallery-image-wrap,
+.gallery-item:focus-visible .gallery-image-wrap,
+.gallery-item:focus-within .gallery-image-wrap {
+  width: 56%;
+}
+
+/* Bottle stays inside its own area */
+
+.gallery-item:hover .gallery-bottle,
+.gallery-item:focus-visible .gallery-bottle,
+.gallery-item:focus-within .gallery-bottle {
+  transform: scale(1.03);
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.2));
+}
+
+/* Show text only in right area */
+
+.gallery-item:hover .gallery-info,
+.gallery-item:focus-visible .gallery-info,
+.gallery-item:focus-within .gallery-info {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-40%);
+}
+
+.gallery-item:hover .gallery-glow,
+.gallery-item:focus-visible .gallery-glow,
+.gallery-item:focus-within .gallery-glow {
+  opacity: 1;
+}
+
+.gallery-item:hover .gallery-size-mobile,
+.gallery-item:focus-visible .gallery-size-mobile,
+.gallery-item:focus-within .gallery-size-mobile {
+  opacity: 0;
+}
+
+/* Blur other bottles */
+
+.gallery-grid:has(.gallery-item:hover) .gallery-item:not(:hover),
+.gallery-grid:has(.gallery-item:focus-visible) .gallery-item:not(:focus-visible) {
+  filter: blur(3px);
+  opacity: 0.35;
+  transform: scale(0.96);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .gallery-item {
+    height: 350px;
+  }
+
+  .gallery-item:hover .gallery-image-wrap,
+  .gallery-item:focus-visible .gallery-image-wrap,
+  .gallery-item:focus-within .gallery-image-wrap {
+    width: 55%;
+  }
+
+  .gallery-item:hover .gallery-bottle,
+  .gallery-item:focus-visible .gallery-bottle,
+  .gallery-item:focus-within .gallery-bottle {
+    transform: scale(1.02);
+  }
+
+  .gallery-info {
+    right: 3%;
+    width: 40%;
+  }
+
+  .gallery-info h3 {
+    font-size: 17px;
+  }
+
+  .gallery-size {
+    font-size: 24px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gallery-item {
+    height: 270px;
+    border-radius: 16px;
+  }
+
+  .gallery-bottle {
+    padding: 8px;
+  }
+
+  /* Active card expands to two columns */
+
+  .gallery-item:hover,
+  .gallery-item:focus-visible,
+  .gallery-item:focus-within {
+    grid-column: span 2;
+    height: 320px;
+  }
+
+  .gallery-item:hover .gallery-image-wrap,
+  .gallery-item:focus-visible .gallery-image-wrap,
+  .gallery-item:focus-within .gallery-image-wrap {
+    width: 55%;
+  }
+
+  .gallery-item:hover .gallery-bottle,
+  .gallery-item:focus-visible .gallery-bottle,
+  .gallery-item:focus-within .gallery-bottle {
+    transform: scale(1.02);
+  }
+
+  .gallery-info {
+    right: 3%;
+    width: 40%;
+  }
+
+  .gallery-kicker {
+    font-size: 7px;
+    margin-bottom: 7px;
+  }
+
+  .gallery-info h3 {
+    font-size: 14px;
+  }
+
+  .gallery-size {
+    margin-top: 7px;
+    font-size: 21px;
+  }
+
+  .gallery-description {
+    font-size: 10px;
+  }
+
+  .gallery-size-mobile {
+    bottom: 8px;
+    padding: 5px 12px;
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICE
+========================================== */
+
+@media (hover: none) {
+  .gallery-item:focus {
+    z-index: 10;
+  }
+
+  .gallery-item:focus .gallery-image-wrap {
+    width: 55%;
+  }
+
+  .gallery-item:focus .gallery-bottle {
+    transform: scale(1.02);
+  }
+
+  .gallery-item:focus .gallery-info {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-40%);
+  }
+
+  .gallery-item:focus .gallery-size-mobile {
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gallery-item,
+  .gallery-bottle,
+  .gallery-info,
+  .gallery-glow,
+  .gallery-image-wrap {
+    transition: none !important;
   }
 }

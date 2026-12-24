@@ -42,10 +42,13 @@ export const nav = [
     href: "/products",
     label: "Products",
     children: [
-      { href: "/products/rewake", label: "Rewake" },
       { href: "/products/bistar", label: "Bistar" },
+      { href: "/products/bistar-pro", label: "Bistar Pro" },
+      { href: "/products/rewake", label: "Rewake" },
+      { href: "/products/rewake-luxe", label: "Rewake Luxe" },
+
       // { href: "/products/max", label: "Max" },
-      { href: "/products/bistar-pro", label: "Bistar Pro" }
+
     ],
   },
   { href: "/about", label: "About Us" },
