@@ -676,11 +676,11 @@ textarea {
 /* MOBILE */
 @media (max-width: 768px) {
   .india-skyline {
-    height: 120px;
+    height: 95px;
   }
 
   .india-skyline-group img {
-    height: 120px;
+    height: 70px;
   }
 
   .india-skyline-track {
