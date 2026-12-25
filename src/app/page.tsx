@@ -8,6 +8,10 @@ import {
   QualityStrip,
 } from "@/components/home/HomeSections";
 import { ScaleCounters } from "@/components/home/ScaleCounters";
+import { DistributorNetwork } from "@/components/sections/DistributorNetwork";
+
+
+
 
 export default function Home() {
   return (
@@ -18,8 +22,10 @@ export default function Home() {
       <ProductMoment />
       <QualityStrip />
       <ScaleCounters />
+      <DistributorNetwork />
       <ClientsStrip />
       <FinalCta />
+
     </div>
   );
 }

@@ -10,6 +10,8 @@ import {
 } from "@/data/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScaleCounters } from "@/components/home/ScaleCounters";
+import { DistributorNetwork } from "@/components/sections/DistributorNetwork";
 
 export const metadata: Metadata = {
   title: "About Bistar Beverages | Our Company & Brands",
@@ -568,6 +570,8 @@ export default function AboutPage() {
       <CompanyStory />
       <QualitySection />
       <MilestonesSection />
+      <ScaleCounters />
+      <DistributorNetwork />
       {/* <RewakeSection /> */}
       <BrandFamilySection />
       <ClientsStrip />
