@@ -1,0 +1,419 @@
+.distributor-network {
+    --network-pink: #df1687;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: clamp(2rem, 4vw, 3.5rem) 0;
+    background: radial-gradient(
+        ellipse 75% 65% at 50% 48%,
+        rgba(246, 2, 147, 0.09),
+        rgba(69, 189, 242, 0.08) 45%,
+        transparent 75%
+    );
+}
+
+.distributor-network__stage {
+    position: relative;
+    width: min(100%, 1320px);
+    margin-inline: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    isolation: isolate;
+}
+
+.distributor-network__map {
+    position: relative;
+    width: min(50%, 1240px);
+    aspect-ratio: 800 / 533;
+    margin-inline: auto;
+    isolation: isolate;
+    animation: floatGentle 7s ease-in-out infinite;
+}
+
+.distributor-network__art {
+    filter: brightness(1.1) contrast(1.06) hue-rotate(-8deg) saturate(1.35);
+    mix-blend-mode: multiply;
+}
+
+.distributor-network__svg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.distributor-network__svg svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    background: transparent !important;
+}
+
+.distributor-network__svg [data-district] {
+    fill: #fff8fc !important;
+    stroke: #d9a9c3 !important;
+    stroke-width: .85 !important;
+    transition: fill .65s ease, filter .65s ease, stroke .65s ease;
+}
+
+.distributor-network__map[data-active-district="Jamnagar"] [data-district="Jamnagar"],
+.distributor-network__map[data-active-district="Devbhumi Dwarka"] [data-district="Devbhumi Dwarka"],
+.distributor-network__map[data-active-district="Morbi"] [data-district="Morbi"],
+.distributor-network__map[data-active-district="Surendranagar"] [data-district="Surendranagar"],
+.distributor-network__map[data-active-district="Porbandar"] [data-district="Porbandar"],
+.distributor-network__map[data-active-district="Junagadh"] [data-district="Junagadh"],
+.distributor-network__map[data-active-district="Gir Somnath"] [data-district="Gir Somnath"],
+.distributor-network__map[data-active-district="Amreli"] [data-district="Amreli"],
+.distributor-network__map[data-active-district="Bhavnagar"] [data-district="Bhavnagar"],
+.distributor-network__map[data-active-district="Botad"] [data-district="Botad"],
+.distributor-network__map[data-active-district="Ahmadabad"] [data-district="Ahmadabad"] {
+    fill: #f4a5d1 !important;
+    stroke: #d20b79 !important;
+    stroke-width: 1.6 !important;
+    filter: drop-shadow(0 0 5px rgba(223, 22, 135, .45));
+}
+
+.distributor-network__routes {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.network-route {
+    fill: none;
+    stroke: var(--network-pink);
+    stroke-width: .2;
+    stroke-linecap: round;
+    stroke-dasharray: .3 1.1;
+    opacity: .18;
+    transition: opacity .5s ease, stroke-width .5s ease;
+}
+
+.network-route.is-active {
+    opacity: .95;
+    stroke-width: .42;
+    stroke-dasharray: .6 1.05;
+    filter: drop-shadow(0 0 1.5px rgba(216, 8, 128, .5));
+    animation: network-route-flow 1.15s linear infinite;
+}
+
+@keyframes network-route-flow {
+    to {
+        stroke-dashoffset: -6;
+    }
+}
+
+.network-city-glow {
+    position: absolute;
+    z-index: 2;
+    width: clamp(75px, 10vw, 138px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(216, 8, 128, .24) 0%, rgba(216, 8, 128, .11) 32%, rgba(216, 8, 128, .035) 58%, transparent 74%);
+    animation: network-glow-in .8s ease both, network-glow-breathe 2s ease-in-out .8s infinite;
+}
+
+@keyframes network-glow-in {
+    from {
+        opacity: 0;
+        scale: .5;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes network-glow-breathe {
+
+    0%,
+    100% {
+        opacity: .7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.network-hub,
+.network-pin {
+    position: absolute;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+}
+
+.network-hub {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+}
+
+.network-hub__dot {
+    position: relative;
+    z-index: 3;
+    width: 11px;
+    height: 11px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--network-pink);
+    box-shadow: 0 0 0 2px var(--network-pink), 0 0 17px rgba(216, 8, 128, .65);
+}
+
+.network-hub__pulse,
+.network-hub__orbit {
+    position: absolute;
+    inset: -1px;
+    border: 1.5px solid var(--network-pink);
+    border-radius: 50%;
+    animation: hub-wave 2.2s ease-out infinite;
+}
+
+.network-hub__orbit {
+    inset: -6px;
+    animation-delay: .75s;
+}
+
+@keyframes hub-wave {
+    0% {
+        transform: scale(.55);
+        opacity: .95;
+    }
+
+    100% {
+        transform: scale(4.8);
+        opacity: 0;
+    }
+}
+
+.network-hub__label {
+    position: absolute;
+    top: 21px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font: 700 clamp(7px, .7vw, 10px)/1.2 Arial, sans-serif;
+    letter-spacing: .07em;
+    color: #a50b62;
+    text-shadow: 0 1px 5px #fff;
+}
+
+.network-pin {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.network-pin:focus-visible {
+    outline: 2px solid var(--network-pink);
+    outline-offset: 5px;
+}
+
+.network-pin__dot {
+    position: relative;
+    z-index: 2;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--network-pink);
+    box-shadow: 0 0 0 1.5px var(--network-pink), 0 2px 9px rgba(141, 0, 83, .35);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.network-pin__halo {
+    position: absolute;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    background: rgba(216, 8, 128, .15);
+    opacity: 0;
+    transform: scale(.5);
+}
+
+.network-pin.is-active .network-pin__halo {
+    opacity: 1;
+    animation: pin-wave 1.55s ease-out infinite;
+}
+
+.network-pin.is-active .network-pin__dot {
+    transform: scale(1.55);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--network-pink), 0 0 23px rgba(216, 8, 128, .75);
+}
+
+.network-pin:hover .network-pin__halo {
+    opacity: 1;
+    animation: pin-wave 1.1s ease-out infinite;
+}
+
+.network-pin:hover .network-pin__dot {
+    transform: scale(1.7);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--network-pink), 0 0 26px rgba(216, 8, 128, .85);
+}
+
+@keyframes pin-wave {
+    to {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+}
+
+.network-popup {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 15px);
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: max-content;
+    max-width: min(280px, 65vw);
+    min-width: 165px;
+    padding: 12px 15px 13px;
+    border: 1px solid rgba(216, 8, 128, .22);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .96);
+    color: #211820;
+    text-align: left;
+    box-shadow: 0 14px 34px rgba(52, 17, 39, .15), 0 0 18px rgba(216, 8, 128, .11);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transform: translateX(-50%);
+    animation: network-popup-in .42s cubic-bezier(.2, .8, .2, 1) both;
+    pointer-events: none;
+}
+
+.network-popup::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 0;
+    width: 28px;
+    height: 2px;
+    background: var(--network-pink);
+}
+
+.network-popup::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 9px;
+    height: 9px;
+    background: rgba(255, 255, 255, .96);
+    border-right: 1px solid rgba(216, 8, 128, .18);
+    border-bottom: 1px solid rgba(216, 8, 128, .18);
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.network-popup strong {
+    color: var(--network-pink);
+    font-size: clamp(11px, .9vw, 14px);
+    line-height: 1.2;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.network-popup span {
+    color: #625761;
+    font-size: clamp(9px, .7vw, 11px);
+    line-height: 1.5;
+    font-weight: 450;
+    white-space: normal;
+}
+
+@keyframes network-popup-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 9px) scale(.93);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@media(max-width:768px) {
+    .distributor-network {
+        padding: .35rem 0 .75rem;
+    }
+
+    .network-pin {
+        width: 22px;
+        height: 22px;
+    }
+
+    .network-pin__dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .network-pin__halo {
+        width: 24px;
+        height: 24px;
+    }
+
+    .network-city-glow {
+        width: 78px;
+    }
+
+    .network-popup {
+        bottom: calc(100% + 10px);
+        max-width: min(170px, 46vw);
+        min-width: 125px;
+        padding: 8px 10px 9px;
+        gap: 4px;
+        border-radius: 9px;
+    }
+
+    .network-popup strong {
+        font-size: 10px;
+    }
+
+    .network-popup span {
+        font-size: 8px;
+        line-height: 1.4;
+    }
+
+    .network-hub__label {
+        top: 16px;
+        font-size: 6px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .network-route.is-active,
+    .network-pin.is-active .network-pin__halo,
+    .network-hub__pulse,
+    .network-hub__orbit,
+    .network-popup,
+    .network-city-glow {
+        animation: none !important;
+    }
+}

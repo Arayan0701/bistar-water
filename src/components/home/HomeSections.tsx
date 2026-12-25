@@ -4,6 +4,7 @@ import { brands } from "@/data/products";
 import { aboutHome, qualityUsps, site } from "@/data/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
+import { DistributorNetwork } from "@/components/sections/DistributorNetwork";
 
 export function CompanyIntro() {
   return (
@@ -109,7 +110,7 @@ export function ProductMoment() {
           </MagneticButton>
         </Reveal>
         <Reveal delay={100}>
-          <div className="relative mx-auto h-[480px] w-full max-w-md">
+          <div className="relative mx-auto h-[380px] w-full max-w-md">
             <div
               className="absolute bottom-10 left-1/2 h-8 w-2/5 -translate-x-1/2 rounded-[100%] bg-ink/10 blur-xl"
               aria-hidden
@@ -124,7 +125,7 @@ export function ProductMoment() {
               alt="Bistar Drinking Water"
               fill
               unoptimized
-              sizes="420px"
+              sizes="380px"
               className="object-contain object-bottom drop-shadow-[0_30px_50px_rgba(0,0,0,0.12)]"
             />
           </div>

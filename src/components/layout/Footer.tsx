@@ -60,11 +60,35 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+
+            <h3 className="mt-8 text-[0.68rem] tracking-[0.18em] uppercase text-muted">Social</h3>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li>
+                <a href={site.social.facebook} target="_blank" rel="noreferrer" className="focus-ring hover:text-bistar">
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a href={site.social.instagram} target="_blank" rel="noreferrer" className="focus-ring hover:text-bistar">
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href={site.social.linkedin} target="_blank" rel="noreferrer" className="focus-ring hover:text-bistar">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href={site.social.youtube} target="_blank" rel="noreferrer" className="focus-ring hover:text-bistar">
+                  YouTube
+                </a>
+              </li>
+            </ul>
           </div>
           <div>
             <h3 className="text-[0.68rem] tracking-[0.18em] uppercase text-muted">Contact</h3>
             <ul className="mt-4 space-y-3 text-sm text-ink-soft">
-              {site.units.slice(0, 1).map((unit) => (
+              {site.units.map((unit) => (
                 <li key={unit.name}>
                   <strong className="block text-ink">{unit.name}</strong>
                   {unit.address}
@@ -88,31 +112,10 @@ export function Footer() {
 
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-ink/8 pt-6 sm:flex-row">
-
           {/* COPYRIGHT */}
           <p className="text-xs text-muted">
             © {site.legalName} All rights reserved.
           </p>
-
-          {/* SOCIAL LINKS */}
-          <div className="flex flex-wrap items-center gap-5 text-sm text-muted">
-            <a href={site.social.facebook} target="_blank" rel="noreferrer" className="focus-ring hover:text-bistar">
-              Facebook
-            </a>
-
-            <a href={site.social.instagram} target="_blank" rel="noreferrer" className="focus-ring hover:text-bistar">
-              Instagram
-            </a>
-
-            <a href={site.social.linkedin} target="_blank" rel="noreferrer" className="focus-ring hover:text-bistar">
-              LinkedIn
-            </a>
-
-            <a href={site.social.youtube} target="_blank" rel="noreferrer" className="focus-ring hover:text-bistar">
-              YouTube
-            </a>
-          </div>
-
         </div>
       </div>
     </footer>
