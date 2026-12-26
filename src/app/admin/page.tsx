@@ -20,7 +20,13 @@ type ProductionUser = {
   createdAt: string;
 };
 
-type AdminTab = "legal" | "distributor" | "users" | "products" | "closing";
+type AdminTab =
+  | "legal"
+  | "distributor"
+  | "users"
+  | "products"
+  | "closing"
+  | "employees";
 
 type ApiResponse = {
   [key: string]: any;
@@ -579,6 +585,13 @@ export default function AdminDashboard() {
               }`}
           >
             Daily Closing
+          </button>
+          <button
+            type="button"
+            onClick={() => router.push("/admin/employees")}
+            className="rounded-full border border-ink/15 px-4 py-2 text-sm transition hover:bg-pink-100 hover:text-rewake"
+          >
+            Employee Management →
           </button>
         </div>
 

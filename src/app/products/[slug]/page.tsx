@@ -235,8 +235,8 @@ function BrandView({ brand }: { brand: BrandKey }) {
    Only current images are used. */
 const gallerySizeMap: Record<string, string[]> = {
   "bistar-water": ["200 ml", "500 ml", "1 ltr"],
-  "bistar-pro": ["200 ml", "500 ml"],
-  rewake: ["200 ml", "1 ltr"],
+  "bistar-pro": ["200 ml", "500 ml", "1 Ltr"],
+  "rewake": ["200 ml", "500 ml", "1 Ltr"],
   "rewake-luxe": ["250 ml", "750 ml"],
 };
 
