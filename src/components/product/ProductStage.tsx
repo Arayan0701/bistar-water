@@ -97,7 +97,7 @@ export function ProductStage({ product }: { product: Product }) {
       </div>
 
       {/* Product Information - Show on Hover */}
-      <div className="pointer-events-none absolute bottom-[-8px] left-1/2 z-20 w-max max-w-[90%] -translate-x-1/2 translate-y-3 text-center opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+      {/* <div className="pointer-events-none absolute bottom-[-8px] left-1/2 z-20 w-max max-w-[90%] -translate-x-1/2 translate-y-3 text-center opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
         <p className="text-sm font-semibold tracking-wide text-ink">
           {product.sizes.join("  |  ")}
         </p>
@@ -109,7 +109,7 @@ export function ProductStage({ product }: { product: Product }) {
         <p className="mt-1 text-xs text-ink">
           Pure • Fresh • Refreshing
         </p>
-      </div>
+      </div> */}
     </div>
   );
 }
