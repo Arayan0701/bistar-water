@@ -299,3 +299,19 @@ model AuditLog {
   @@index([entityType, entityId])
   @@index([createdAt])
 }
+
+model Employee {
+  id            String   @id @default(cuid())
+  encryptedData String   @db.LongText
+
+  photoData     Bytes?   @db.LongBlob
+  photoMime     String?
+
+  idProofData   Bytes?   @db.LongBlob
+  idProofMime   String?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([createdAt])
+}
