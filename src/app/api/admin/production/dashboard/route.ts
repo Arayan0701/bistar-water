@@ -107,6 +107,18 @@ export async function GET(request: NextRequest) {
                 ],
             }
             : {};
+        const totalVariants = await prisma.productVariant.count();
+        const activeVariants = await prisma.productVariant.count({
+            where: {
+                isActive: true,
+                product: {
+                    isActive: true,
+                },
+            },
+        });
+
+        console.log("TOTAL PRISMA VARIANTS:", totalVariants);
+        console.log("ACTIVE PRISMA VARIANTS:", activeVariants);
 
         const [
             variants,
@@ -121,6 +133,7 @@ export async function GET(request: NextRequest) {
                     isActive: true,
                     product: { isActive: true },
                 },
+
                 include: {
                     product: {
                         include: { customer: true },
@@ -133,6 +146,7 @@ export async function GET(request: NextRequest) {
                 },
                 orderBy: { product: { name: "asc" } },
             }),
+
 
             prisma.inventoryBalance.findMany({
                 where: locationFilter,
@@ -241,6 +255,8 @@ export async function GET(request: NextRequest) {
             }),
         ]);
 
+        console.log("DASHBOARD VARIANT COUNT:", variants.length);
+        console.log("DASHBOARD PRODUCT NAMES:", variants.map((v) => v.product.name));
         const locationSummary = locations.map((location) => {
             const locationBalances = balances.filter(
                 (balance) => balance.locationId === location.id
@@ -316,6 +332,11 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({
             success: true,
 
+            debug: {
+                totalVariants,
+                activeVariants,
+                dashboardVariants: variants.length,
+            },
             user: {
                 id: user.id,
                 name: user.name,

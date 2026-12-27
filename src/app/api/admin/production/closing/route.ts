@@ -204,7 +204,7 @@ export async function GET(request: NextRequest) {
                 closingDate: {
                     lt: selectedDate,
                 },
-                isFinalized: true,
+
             },
             orderBy: {
                 closingDate: "desc",
