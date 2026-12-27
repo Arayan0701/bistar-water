@@ -96,6 +96,24 @@ export default function DailyClosingPanel({
         [products]
     );
 
+    useEffect(() => {
+        console.log("API Products:", products.length);
+        console.log("Dropdown Products:", productOptions.length);
+        console.table(
+            productOptions.map((p: any) => ({
+                name: p.productName,
+                variantId: p.variantId,
+                sku: p.sku,
+            }))
+        );
+    }, [products, productOptions]);
+
+    useEffect(() => {
+        if (!selectedVariantId && productOptions.length > 0) {
+            setSelectedVariantId(productOptions[0].variantId);
+        }
+    }, [selectedVariantId, productOptions]);
+
     const selectedProduct =
         productOptions.find(
             (product: any) => product.variantId === selectedVariantId
