@@ -16,10 +16,36 @@ import {
   setUserSession,
   verifyHashedPassword,
 } from "@/lib/auth";
+import {
+  checkLoginRateLimit,
+  getClientIp,
+  logSecurityEvent,
+  verifySameOrigin,
+} from "@/lib/security";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  if (!verifySameOrigin(req)) {
+    logSecurityEvent("admin_login_csrf_blocked", { ip: getClientIp(req) });
+    return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
+  }
+
+  const ip = getClientIp(req);
+  const limit = await checkLoginRateLimit(`admin-login:${ip}`);
+  if (!limit.allowed) {
+    logSecurityEvent("admin_login_locked", { ip, retryAfterSeconds: limit.retryAfterSeconds });
+    return NextResponse.json(
+      { error: "Too many failed attempts. Please try again later." },
+      {
+        status: 429,
+        headers: limit.retryAfterSeconds
+          ? { "Retry-After": String(limit.retryAfterSeconds) }
+          : undefined,
+      }
+    );
+  }
+
   try {
     const body = await req.json();
 

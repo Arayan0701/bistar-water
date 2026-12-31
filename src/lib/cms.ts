@@ -127,6 +127,15 @@ function adminPassword() {
 
 export function verifyPassword(password: string) {
   const expected = adminPassword();
+  const passwordHash = process.env.ADMIN_PASSWORD_HASH;
+  if (passwordHash) {
+    return verifyHashedPassword(password, passwordHash);
+  }
+
+  if (process.env.NODE_ENV === "production") {
+    return false;
+  }
+
   const a = Buffer.from(password);
   const b = Buffer.from(expected);
 
