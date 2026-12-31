@@ -315,3 +315,15 @@ model Employee {
 
   @@index([createdAt])
 }
+
+
+model LoginAttempt {
+  key            String   @id @db.VarChar(191)
+  count          Int      @default(0)
+  firstAttemptAt DateTime @default(now())
+  lockedUntil    DateTime?
+  updatedAt      DateTime @updatedAt
+
+  @@index([lockedUntil])
+  @@index([firstAttemptAt])
+}

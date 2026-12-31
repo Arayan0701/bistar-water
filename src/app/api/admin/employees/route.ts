@@ -7,6 +7,7 @@ import {
     decryptData,
     encryptFile,
 } from "@/lib/employee-security";
+import { logSecurityEvent, validateUploadedFile } from "@/lib/security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -81,18 +82,20 @@ export async function POST(req: Request) {
         const photo = form.get("photo");
         const idProof = form.get("idProof");
 
-        if (photo instanceof File && photo.size > MAX_FILE_SIZE) {
-            return NextResponse.json(
-                { error: "Photo must be under 5 MB." },
-                { status: 400 }
-            );
+        if (photo instanceof File && photo.size > 0) {
+            const check = await validateUploadedFile(photo, ["image/jpeg", "image/png", "image/webp"], MAX_FILE_SIZE);
+            if (!check.ok) {
+                logSecurityEvent("employee_upload_rejected", { field: "photo", reason: check.error });
+                return NextResponse.json({ error: check.error }, { status: 400 });
+            }
         }
 
-        if (idProof instanceof File && idProof.size > MAX_FILE_SIZE) {
-            return NextResponse.json(
-                { error: "ID proof must be under 5 MB." },
-                { status: 400 }
-            );
+        if (idProof instanceof File && idProof.size > 0) {
+            const check = await validateUploadedFile(idProof, ["image/jpeg", "image/png", "image/webp", "application/pdf"], MAX_FILE_SIZE);
+            if (!check.ok) {
+                logSecurityEvent("employee_upload_rejected", { field: "idProof", reason: check.error });
+                return NextResponse.json({ error: check.error }, { status: 400 });
+            }
         }
 
         const employee = await prisma.employee.create({
