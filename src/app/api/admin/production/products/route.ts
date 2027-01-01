@@ -33,33 +33,107 @@ export async function GET() {
 
         const isMainAdmin = user.role === "ADMIN";
 
-        const products = await prisma.product.findMany({
-            where: isMainAdmin ? {} : { isActive: true },
-            include: {
-                customer: true,
-                variants: {
-                    where: isMainAdmin ? {} : { isActive: true },
-                    include: {
-                        packingConfigurations: {
-                            where: isMainAdmin ? {} : { isActive: true },
-                            orderBy: { version: "desc" },
-                            take: 1,
-                        },
-                        inventoryBalances: {
-                            include: {
-                                location: true,
+        const [products, latestClosings] = await Promise.all([
+            prisma.product.findMany({
+                where: isMainAdmin ? {} : { isActive: true },
+                include: {
+                    customer: true,
+                    variants: {
+                        where: isMainAdmin ? {} : { isActive: true },
+                        include: {
+                            packingConfigurations: {
+                                where: isMainAdmin ? {} : { isActive: true },
+                                orderBy: { version: "desc" },
+                                take: 1,
+                            },
+                            inventoryBalances: {
+                                include: {
+                                    location: true,
+                                },
                             },
                         },
+                        orderBy: { createdAt: "asc" },
                     },
-                    orderBy: { createdAt: "asc" },
                 },
-            },
-            orderBy: { createdAt: "desc" },
-        });
+                orderBy: { createdAt: "desc" },
+            }),
+
+            prisma.dailyClosing.findMany({
+                where: {
+                    isFinalized: true,
+                },
+                select: {
+                    variantId: true,
+                    closingCartons: true,
+                    closingDate: true,
+                    updatedAt: true,
+                    location: {
+                        select: {
+                            code: true,
+                            name: true,
+                        },
+                    },
+                },
+                orderBy: [
+                    { closingDate: "desc" },
+                    { updatedAt: "desc" },
+                ],
+            }),
+        ]);
+
+        // Store the latest finalized closing for each variant and location.
+        const latestStock = new Map<
+            string,
+            {
+                cartonsOnHand: number;
+                location: {
+                    code: string;
+                    name: string;
+                };
+            }
+        >();
+
+        for (const closing of latestClosings) {
+            const key = `${closing.variantId}::${closing.location.code}`;
+
+            if (!latestStock.has(key)) {
+                latestStock.set(key, {
+                    cartonsOnHand: closing.closingCartons,
+                    location: closing.location,
+                });
+            }
+        }
+
+        // Prefer latest finalized Daily Closing.
+        // Use InventoryBalance only when no finalized closing exists.
+        const productsWithStock = products.map((product) => ({
+            ...product,
+            variants: product.variants.map((variant) => ({
+                ...variant,
+                inventoryBalances: (
+                    ["CHIBHDA", "RAJKOT"] as const
+                ).flatMap((locationCode) => {
+                    const key = `${variant.id}::${locationCode}`;
+                    const closingStock = latestStock.get(key);
+
+                    if (closingStock) {
+                        return [closingStock];
+                    }
+
+                    const existingBalance =
+                        variant.inventoryBalances.find(
+                            (balance) =>
+                                balance.location.code === locationCode
+                        );
+
+                    return existingBalance ? [existingBalance] : [];
+                }),
+            })),
+        }));
 
         return NextResponse.json({
             success: true,
-            products,
+            products: productsWithStock,
         });
     } catch (error) {
         console.error("Products GET error:", error);
