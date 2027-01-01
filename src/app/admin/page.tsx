@@ -586,6 +586,15 @@ export default function AdminDashboard() {
           >
             Daily Closing
           </button>
+
+          <button
+            type="button"
+            onClick={() => router.push("/admin/production/reports")}
+            className="rounded-full border border-ink/15 px-4 py-2 text-sm transition hover:bg-pink-100 hover:text-rewake"
+          >
+            Monthly PDF Reports ↓
+          </button>
+
           <button
             type="button"
             onClick={() => router.push("/admin/employees")}
