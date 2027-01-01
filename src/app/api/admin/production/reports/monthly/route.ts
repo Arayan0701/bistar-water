@@ -15,6 +15,7 @@ const MONTH_NAMES = [
 ];
 
 type ReportRow = {
+    locationCode: "CHIBHDA" | "RAJKOT";
     location: string;
     date: string;
     product: string;
@@ -117,6 +118,45 @@ export async function GET(request: NextRequest) {
             ],
         });
 
+        const allMonthEntries = await prisma.dailyClosing.findMany({
+            where: {
+                closingDate: {
+                    gte: startDate,
+                    lt: endDate,
+                },
+                location: {
+                    code: {
+                        in: ["CHIBHDA", "RAJKOT"],
+                    },
+                },
+            },
+            select: {
+                closingDate: true,
+                isFinalized: true,
+                location: {
+                    select: {
+                        code: true,
+                    },
+                },
+            },
+        });
+
+        console.log("ALL DECEMBER ENTRIES CHECK", {
+            total: allMonthEntries.length,
+            finalized: allMonthEntries.filter((x) => x.isFinalized).length,
+            notFinalized: allMonthEntries.filter((x) => !x.isFinalized).length,
+            dates: [...new Set(
+                allMonthEntries.map((x) =>
+                    x.closingDate.toISOString().slice(0, 10)
+                )
+            )],
+            locations: allMonthEntries.map((x) => ({
+                date: x.closingDate.toISOString().slice(0, 10),
+                location: x.location.code,
+                finalized: x.isFinalized,
+            })),
+        });
+
         if (closings.length === 0) {
             return NextResponse.json(
                 {
@@ -128,11 +168,12 @@ export async function GET(request: NextRequest) {
         }
 
         const locations = [
-            { code: "CHIBHDA", name: "Chibhda Factory" },
-            { code: "RAJKOT", name: "Rajkot HQ" },
+            { code: "CHIBHDA" as const, name: "Chibhda Factory" },
+            { code: "RAJKOT" as const, name: "Rajkot HQ" },
         ];
 
         const rows: ReportRow[] = closings.map((entry) => ({
+            locationCode: entry.location.code,
             location: entry.location.name,
             date: formatDate(entry.closingDate),
             product: entry.variant.product.name,
@@ -144,6 +185,20 @@ export async function GET(request: NextRequest) {
             sales: entry.salesCartons,
             closing: entry.closingCartons,
         }));
+
+        console.log("MONTHLY PDF DIAGNOSTICS", {
+            month,
+            year,
+            totalDatabaseEntries: closings.length,
+            totalReportRows: rows.length,
+            chibhdaEntries: rows.filter(
+                (row) => row.locationCode === "CHIBHDA"
+            ).length,
+            rajkotEntries: rows.filter(
+                (row) => row.locationCode === "RAJKOT"
+            ).length,
+            dates: [...new Set(rows.map((row) => row.date))],
+        });
 
         const doc = new PDFDocument({
             size: "A4",
@@ -178,8 +233,9 @@ export async function GET(request: NextRequest) {
         const pageWidth =
             doc.page.width - doc.page.margins.left - doc.page.margins.right;
 
+        // Reserve space for the footer on every page.
         const pageBottom = () =>
-            doc.page.height - doc.page.margins.bottom;
+            doc.page.height - doc.page.margins.bottom - 24;
 
         function heading(title: string, subtitle?: string) {
             doc
@@ -203,6 +259,7 @@ export async function GET(request: NextRequest) {
             }
 
             doc.moveDown(1);
+
             doc
                 .moveTo(doc.page.margins.left, doc.y)
                 .lineTo(doc.page.width - doc.page.margins.right, doc.y)
@@ -235,7 +292,9 @@ export async function GET(request: NextRequest) {
                 const y = doc.y;
 
                 doc.save();
-                doc.rect(x, y, pageWidth, rowHeight)
+
+                doc
+                    .rect(x, y, pageWidth, rowHeight)
                     .fill("#FCE7F1");
 
                 headers.forEach((header, index) => {
@@ -298,8 +357,15 @@ export async function GET(request: NextRequest) {
                 doc.y = y + rowHeight;
             }
 
+            // Keep the table header and at least one row together.
+            if (doc.y + rowHeight * 2 > pageBottom()) {
+                doc.addPage();
+            }
+
             drawHeader();
+
             data.forEach(drawRow);
+
             doc.moveDown(1);
         }
 
@@ -313,7 +379,7 @@ export async function GET(request: NextRequest) {
 
         const summaryRows = locations.map((location) => {
             const locationRows = rows.filter(
-                (row) => row.location === location.name
+                (row) => row.locationCode === location.code
             );
 
             const sum = (key: keyof ReportRow) =>
@@ -353,23 +419,21 @@ export async function GET(request: NextRequest) {
         >();
 
         for (const row of rows) {
-            const key = row.sku;
-
-            const existing = productMap.get(key) || {
+            const existing = productMap.get(row.sku) || {
                 product: row.product,
                 sku: row.sku,
                 chibhda: 0,
                 rajkot: 0,
             };
 
-            // Keep the last finalized closing for each location and SKU.
-            if (row.location === "Chibhda Factory") {
+            // Keep the latest finalized closing for each location and SKU.
+            if (row.locationCode === "CHIBHDA") {
                 existing.chibhda = row.closing;
-            } else if (row.location === "Rajkot HQ") {
+            } else if (row.locationCode === "RAJKOT") {
                 existing.rajkot = row.closing;
             }
 
-            productMap.set(key, existing);
+            productMap.set(row.sku, existing);
         }
 
         drawTable(
@@ -384,10 +448,10 @@ export async function GET(request: NextRequest) {
             [190, 130, 130, 130, 80]
         );
 
-        // PAGE 2 onwards: Detailed entries grouped by location.
+        // DATE-WISE DETAILS: One starting page per location.
         for (const location of locations) {
             const locationRows = rows.filter(
-                (row) => row.location === location.name
+                (row) => row.locationCode === location.code
             );
 
             if (locationRows.length === 0) continue;
@@ -395,7 +459,7 @@ export async function GET(request: NextRequest) {
             doc.addPage();
 
             heading(
-                `${location.name.toUpperCase()} — DATE-WISE DETAILS`,
+                `${location.name.toUpperCase()} - DATE-WISE DETAILS`,
                 `${MONTH_NAMES[month - 1]} ${year}`
             );
 
@@ -408,10 +472,12 @@ export async function GET(request: NextRequest) {
             }
 
             for (const [date, dateRows] of grouped) {
+                // Reserve room for the date title, table header and one row.
                 if (doc.y + 65 > pageBottom()) {
                     doc.addPage();
+
                     heading(
-                        `${location.name.toUpperCase()} — CONTINUED`,
+                        `${location.name.toUpperCase()} - CONTINUED`,
                         `${MONTH_NAMES[month - 1]} ${year}`
                     );
                 }
@@ -444,11 +510,13 @@ export async function GET(request: NextRequest) {
             }
         }
 
-        // Add page numbers to every page.
+        // Add page numbers inside the printable area.
         const range = doc.bufferedPageRange();
 
         for (let index = 0; index < range.count; index++) {
             doc.switchToPage(range.start + index);
+
+            doc.save();
 
             doc
                 .font("Helvetica")
@@ -457,13 +525,15 @@ export async function GET(request: NextRequest) {
                 .text(
                     `Bistar Water | ${MONTH_NAMES[month - 1]} ${year} | Page ${index + 1} of ${range.count}`,
                     doc.page.margins.left,
-                    doc.page.height - 25,
+                    doc.page.height - 55,
                     {
                         width: pageWidth,
                         align: "center",
                         lineBreak: false,
                     }
                 );
+
+            doc.restore();
         }
 
         doc.end();
