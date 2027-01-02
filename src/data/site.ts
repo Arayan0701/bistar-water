@@ -36,12 +36,13 @@ export const site = {
   certificationsOnPack: ["FSSAI", "ISI IS 14543"],
 } as const;
 
-export const nav = [
+export const nav = [] as const;
+//export const nav = [
  // { href: "/", label: "Home" },
   {
-    href: "/products",
-    label: "Products",
-    children: [
+  //  href: "/products",
+   // label: "Products",
+//    children: [
      // { href: "/products/bistar", label: "Bistar" },
       //{ href: "/products/bistar-pro", label: "Bistar Pro" },
   //    { href: "/products/rewake", label: "Rewake" },
@@ -57,7 +58,7 @@ export const nav = [
  // { href: "/legal", label: "Legal" },
   // { href: "/contact", label: "Contact" },
   // { href: "/team", label: "Our Team" }
-] as const;
+//] as const;
 
 /** Verified company scale figures for homepage counters. Do not invent values. */
 export const scaleStats = [
