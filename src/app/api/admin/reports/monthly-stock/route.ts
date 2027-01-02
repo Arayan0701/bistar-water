@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import PDFDocument from "pdfkit";
-import { existsSync } from "fs";
-import path from "path";
+// import PDFDocument from "pdfkit";
+// import { existsSync } from "fs";
+// import path from "path";
+import type PDFDocumentType from "pdfkit";
 import { getCurrentUser } from "@/lib/auth";
 import {
   buildMonthlyStockReport,
@@ -25,8 +26,11 @@ function fmtNum(v: number | null | undefined): string {
   return v.toLocaleString("en-IN");
 }
 
-function generatePdfBuffer(report: MonthlyStockReportData): Promise<Buffer> {
+async function generatePdfBuffer(report: MonthlyStockReportData): Promise<Buffer> {
+  const PDFDocument = (await import("pdfkit")).default;
+
   return new Promise((resolve, reject) => {
+
     const doc = new PDFDocument({
       size: "A4",
       margin: 40,
@@ -43,20 +47,15 @@ function generatePdfBuffer(report: MonthlyStockReportData): Promise<Buffer> {
     doc.on("error", reject);
 
     const pageWidth = doc.page.width - 80; // 40px margin each side
-    const logoPath = path.join(process.cwd(), "public", "images", "logos", "bistar.png");
-    const hasLogo = existsSync(logoPath);
+
 
     const drawHeader = (subtitle: string) => {
       const startY = 32;
-      if (hasLogo) {
-        try {
-          doc.image(logoPath, 40, startY, { height: 26 });
-        } catch {
-          doc.font("Helvetica-Bold").fontSize(14).fillColor(BISTAR_PINK).text("BISTAR", 40, startY);
-        }
-      } else {
-        doc.font("Helvetica-Bold").fontSize(14).fillColor(BISTAR_PINK).text("BISTAR", 40, startY);
-      }
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(14)
+        .fillColor(BISTAR_PINK)
+        .text("BISTAR", 40, startY);
 
       doc
         .font("Helvetica-Bold")
