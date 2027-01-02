@@ -75,6 +75,9 @@ export default function DailyClosingPage() {
                         <Link href="/admin/production" className="rounded-full border border-ink/15 px-4 py-2 text-sm">
                             Dashboard
                         </Link>
+                        <Link href="/admin/reports/monthly-stock" className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:border-bistar hover:text-bistar">
+                            Monthly Stock Report
+                        </Link>
                         <button type="button" onClick={loadData} disabled={loading} className="rounded-full bg-ink px-4 py-2 text-sm text-white disabled:opacity-50">
                             {loading ? "Refreshing..." : "Refresh"}
                         </button>

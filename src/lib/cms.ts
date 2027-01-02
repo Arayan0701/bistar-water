@@ -32,15 +32,35 @@ export type DistributorContent = {
   note: string;
 };
 
+export type MediaItem = {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  imageName: string;
+  imageUrls?: string[];
+  imageNames?: string[];
+  thumbnailUrl?: string;
+  thumbnailName?: string;
+  instagramUrl?: string;
+  videoUrl?: string;
+  category: string;
+  published: boolean;
+  order: number;
+  createdAt: string;
+};
+
 export type CmsData = {
   legalDocs: LegalDoc[];
   distributor: DistributorContent;
+  mediaItems: MediaItem[];
 };
 
 function ensureData() {
   if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
   if (!existsSync(CMS_PATH)) {
     const seed: CmsData = {
+      mediaItems: [],
       legalDocs: [
         {
           id: "iso-9001",
@@ -109,7 +129,17 @@ function ensureData() {
 
 export function readCms(): CmsData {
   ensureData();
-  return JSON.parse(readFileSync(CMS_PATH, "utf8")) as CmsData;
+
+  const data = JSON.parse(
+    readFileSync(CMS_PATH, "utf8")
+  ) as Partial<CmsData>;
+
+  return {
+    ...data,
+    legalDocs: data.legalDocs || [],
+    distributor: data.distributor as DistributorContent,
+    mediaItems: data.mediaItems || [],
+  };
 }
 
 export function writeCms(data: CmsData) {
