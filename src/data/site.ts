@@ -37,24 +37,24 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/", label: "Home" },
+ // { href: "/", label: "Home" },
   {
     href: "/products",
     label: "Products",
     children: [
-      { href: "/products/bistar", label: "Bistar" },
-      { href: "/products/bistar-pro", label: "Bistar Pro" },
-      { href: "/products/rewake", label: "Rewake" },
-      { href: "/products/rewake-luxe", label: "Rewake Luxe" },
+     // { href: "/products/bistar", label: "Bistar" },
+      //{ href: "/products/bistar-pro", label: "Bistar Pro" },
+  //    { href: "/products/rewake", label: "Rewake" },
+   //   { href: "/products/rewake-luxe", label: "Rewake Luxe" },
 
       // { href: "/products/max", label: "Max" },
 
     ],
   },
-  { href: "/about", label: "About Us" },
-  { href: "/team", label: "Our Team" },
-  { href: "/media", label: "Media & Awards" },
-  { href: "/legal", label: "Legal" },
+  //{ href: "/about", label: "About Us" },
+  //{ href: "/team", label: "Our Team" },
+ // { href: "/media", label: "Media & Awards" },
+ // { href: "/legal", label: "Legal" },
   // { href: "/contact", label: "Contact" },
   // { href: "/team", label: "Our Team" }
 ] as const;
