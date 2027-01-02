@@ -4,6 +4,7 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.10"],
+  serverExternalPackages: ["pdfkit"],
 
   turbopack: {
     root: path.resolve(__dirname),
