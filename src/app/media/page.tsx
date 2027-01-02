@@ -1,197 +1,647 @@
 
 import type { Metadata } from "next";
-import Image from "next/image";
-import { site } from "@/data/site";
-import { products } from "@/data/products";
-import { ProductCard } from "@/components/ui/ProductCard";
+import { readCms } from "@/lib/cms";
 
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Media & Awards",
+  title: "Media & Events | Bistar Water",
   description:
-    "Media, certifications and brand films from Bistar Water, Rewake and Max Beverages.",
+    "Explore Bistar Water events, social media posts, Instagram reels and brand videos.",
 };
 
-// CLIENT LOGOS
-const clientLogos = [
-  { name: "Sayaji Hotels", logo: "/images/clients/Sayaji.png" },
-  { name: "Lords Hotels & Resorts", logo: "/images/clients/Lords.png" },
-  { name: "The Fern Hotels & Resorts", logo: "/images/clients/The fern.png" },
-  { name: "Fortune ITC", logo: "/images/clients/Fortune.png" },
-  { name: "Comfort Inn", logo: "/images/clients/Comfort Inn.png" },
-  { name: "RPJ Hotel", logo: "/images/clients/Rpj.png" },
-  { name: "The Grand Thakar", logo: "/images/clients/TGT.png" },
-  { name: "Kia Motors", logo: "/images/clients/Kia.png" },
-  { name: "Citroën", logo: "/images/clients/Citroen.png" },
-  { name: "Toyota", logo: "/images/clients/Toyota.png" },
-  { name: "Hyundai", logo: "/images/clients/Hyundai.png" },
-  { name: "Honda", logo: "/images/clients/Honda.png" },
-  { name: "TVS Motor", logo: "/images/clients/Tvs.png" },
-  { name: "IndiGo", logo: "/images/clients/Indigo.png" },
-  { name: "RK University", logo: "/images/clients/rk-university.png" },
-  { name: "Marwadi University", logo: "/images/clients/Marwadi.png" },
-  { name: "Radisson", logo: "/images/clients/radisson.png" },
-  { name: "Giva", logo: "/images/clients/giva.png" },
-];
+type MediaItem = {
+  id: string;
+  title: string;
+  description?: string;
+  imageUrl: string;
+  imageName?: string;
+  imageUrls?: string[];
+  imageNames?: string[];
+  thumbnailUrl?: string;
+  thumbnailName?: string;
+  instagramUrl?: string;
+  videoUrl?: string;
+  category: string;
+  published: boolean;
+  order: number;
+};
 
-const clientLogoRows = [
-  clientLogos.slice(0, 6),
-  clientLogos.slice(6, 12),
-  clientLogos.slice(12, 18),
-];
+function getImages(item: MediaItem) {
+  // Instagram: Always prefer the uploaded thumbnail
+  if (item.category === "instagram") {
+    if (item.thumbnailUrl) return [item.thumbnailUrl];
 
-// CLIENTS MARQUEE
-function ClientsStrip() {
+    if (item.imageUrl) return [item.imageUrl];
+
+    if (item.imageUrls?.length) return [item.imageUrls[0]];
+  }
+
+  if (item.imageUrls?.length) return item.imageUrls;
+
+  return item.imageUrl ? [item.imageUrl] : [];
+}
+
+function getYouTubeEmbed(url: string) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, "");
+    let videoId = "";
+
+    if (host === "youtu.be") {
+      videoId = parsed.pathname.slice(1);
+    } else if (
+      host === "youtube.com" ||
+      host === "m.youtube.com"
+    ) {
+      videoId =
+        parsed.searchParams.get("v") ||
+        parsed.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1] ||
+        "";
+    }
+
+    return videoId
+      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
   return (
-    <section className="overflow-hidden bg-paper-2 py-[var(--section-y)]">
-      <div className="container-page">
-        <p className="eyebrow">Trusted by</p>
-
-        <h2 className="mt-4 max-w-3xl text-4xl md:text-5xl">
-          Valuable clients across hospitality, retail and more.
-        </h2>
-
-        <p className="mt-5 max-w-2xl text-ink-soft">
-          A selection of organisations that rely on Bistar Beverages —
-          rotating across hospitality, automotive, aviation, and education.
+    <div className="mb-7 md:mb-9">
+      <div className="flex items-center gap-3">
+        <span className="h-px w-7 bg-[#D80880]" />
+        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D80880]">
+          {eyebrow}
         </p>
       </div>
 
-      <div className="relative mt-14 space-y-5">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-paper-2 to-transparent md:w-36"
-          aria-hidden="true"
-        />
+      <h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight md:text-5xl">
+        {title}
+      </h2>
 
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-paper-2 to-transparent md:w-36"
-          aria-hidden="true"
-        />
-
-        {clientLogoRows.map((row, rowIndex) => {
-          const isReverse = rowIndex % 2 === 1;
-          const items = [...row, ...row];
-
-          return (
-            <div
-              key={rowIndex}
-              className="marquee-row flex overflow-hidden py-1"
-            >
-              <div
-                className={
-                  isReverse
-                    ? "animate-marquee-right flex shrink-0 items-center gap-6 pr-6"
-                    : "animate-marquee-left flex shrink-0 items-center gap-6 pr-6"
-                }
-              >
-                {items.map((client, idx) => (
-                  <div
-                    key={`${client.name}-${idx}`}
-                    className="flex h-32 min-w-[260px] items-center justify-center rounded-2xl border border-ink/8 bg-paper px-5 py-4 shadow-[0_8px_24px_rgba(17,17,17,0.04)] transition duration-300 hover:border-bistar/30 hover:shadow-[0_12px_32px_rgba(17,17,17,0.08)]"
-                  >
-                    <div className="relative h-24 w-52">
-                      <Image
-                        src={client.logo}
-                        alt={client.name}
-                        fill
-                        unoptimized
-                        className="object-contain"
-                        sizes="208px"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </section>
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-soft md:text-base">
+        {description}
+      </p>
+    </div>
   );
 }
 
-// MEDIA PAGE
-export default function MediaPage() {
+/* ANIMATED RING BACKGROUND */
+
+function RingDecoration({
+  className = "",
+}: {
+  className?: string;
+}) {
   return (
-    <div className="pt-28">
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute z-0 ${className}`}
+    >
+      <div className="bistar-ring ring-one" />
+      <div className="bistar-ring ring-two" />
+      <div className="bistar-ring ring-three" />
+      <div className="bistar-ring-center" />
+    </div>
+  );
+}
 
-      {/* PAGE INTRO */}
-      <section className="container-page pb-12">
-        <p className="eyebrow">Media & Awards</p>
+/* EVENT GALLERY */
 
-        <h1 className="mt-4 max-w-4xl text-4xl md:text-6xl">
-          Brand films, packaging and certifications.
-        </h1>
+function EventGallery({ item }: { item: MediaItem }) {
+  const images = getImages(item);
 
-        <p className="mt-6 max-w-2xl text-lg text-ink-soft">
-          Media from Bistar Beverages. Certifications shown on pack include
-          FSSAI and ISI IS 14543. No additional awards are listed on the
-          current website.
-        </p>
-      </section>
+  if (!images.length) return null;
 
-      {/* VIDEO AND CERTIFICATIONS */}
-      <section className="container-page grid gap-6 pb-16 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="overflow-hidden rounded-[1.6rem] bg-ink">
-          <div className="aspect-video">
-            <iframe
-              className="h-full w-full"
-              src="https://www.youtube.com/embed/8DDFFvUvxms"
-              title="Bistar Water on YouTube"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
-
-        <article className="rounded-[1.6rem] border border-ink/8 bg-foam p-8">
-          <Image
-            src="/images/logos/fssai.png"
-            alt="FSSAI"
-            width={180}
-            height={80}
-            className="h-16 w-auto object-contain"
+  return (
+    <div className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-12 md:gap-3">
+      {images.map((src, index) => (
+        <a
+          key={`${src}-${index}`}
+          href={src}
+          target="_blank"
+          rel="noreferrer"
+          className={`group relative block overflow-hidden rounded-xl bg-paper-2 ${index === 0
+              ? "col-span-2 md:col-span-7 md:row-span-2"
+              : "col-span-1 md:col-span-5"
+            }`}
+        >
+          <img
+            src={src}
+            alt={`${item.title} - Photo ${index + 1}`}
+            loading="lazy"
+            className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${index === 0
+                ? "aspect-[16/10] md:aspect-[1.15/1]"
+                : "aspect-[4/3]"
+              }`}
           />
 
-          <h2 className="mt-8 font-serif text-3xl">
-            On-pack certification
-          </h2>
+          <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
 
-          <ul className="mt-4 space-y-2 text-ink-soft">
-            {site.certificationsOnPack.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 shadow-sm transition-all duration-300 group-hover:opacity-100">
+            ↗
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
 
-          <a
-            href={site.social.youtube}
-            className="mt-8 inline-block text-sm tracking-[0.16em] uppercase"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Watch on YouTube
-          </a>
-        </article>
-      </section>
+/* SOCIAL POST GALLERY */
 
-      {/* CLIENT LOGOS */}
-      <ClientsStrip />
+function PostGallery({ item }: { item: MediaItem }) {
+  const images = getImages(item);
 
-      {/* PRODUCT PHOTOGRAPHY */}
-      <section className="container-page pb-24">
-        <h2 className="text-4xl">Product photography</h2>
+  if (!images.length) return null;
 
-        <p className="mt-4 max-w-2xl text-ink-soft">
-          Original bottle photography from the Bistar, Rewake and Max lines.
-        </p>
+  return (
+    <div
+      className={`grid gap-1.5 ${images.length > 1 ? "grid-cols-2" : "grid-cols-1"
+        }`}
+    >
+      {images.slice(0, 4).map((src, index) => (
+        <a
+          key={`${src}-${index}`}
+          href={src}
+          target="_blank"
+          rel="noreferrer"
+          className="group relative block overflow-hidden rounded-lg bg-paper-2"
+        >
+          <img
+            src={src}
+            alt={`${item.title} - Image ${index + 1}`}
+            loading="lazy"
+            className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {products.slice(0, 9).map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
+          {index === 3 && images.length > 4 && (
+            <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-xl font-semibold text-white">
+              +{images.length - 4}
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export default function MediaPage() {
+  const cms = readCms();
+
+  const items = [...(cms.mediaItems || [])]
+    .filter((item) => item.published)
+    .sort((a, b) => a.order - b.order) as MediaItem[];
+
+  const videos = items.filter(
+    (item) => item.category === "youtube"
+  );
+
+  const reels = items.filter(
+    (item) => item.category === "instagram"
+  );
+
+  const posts = items.filter(
+    (item) => item.category === "post"
+  );
+
+  const events = items.filter(
+    (item) => item.category === "event"
+  );
+
+  const brand = items.filter(
+    (item) =>
+      item.category === "brand" ||
+      item.category === "gallery"
+  );
+
+  return (
+    <main className="overflow-hidden pt-28">
+      <style>{`
+        .bistar-ring {
+          position: absolute;
+          inset: 50%;
+          border: 1px solid rgba(216, 8, 128, 0.13);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+        }
+
+        .ring-one {
+          width: 190px;
+          height: 190px;
+          animation: bistarRing 18s linear infinite;
+        }
+
+        .ring-two {
+          width: 285px;
+          height: 285px;
+          border-color: rgba(216, 8, 128, 0.10);
+          animation: bistarRingReverse 25s linear infinite;
+        }
+
+        .ring-three {
+          width: 390px;
+          height: 390px;
+          border-color: rgba(216, 8, 128, 0.07);
+          animation: bistarRing 35s linear infinite;
+        }
+
+        .bistar-ring-center {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          background: rgba(216, 8, 128, 0.22);
+          transform: translate(-50%, -50%);
+          animation: bistarPulse 3.5s ease-in-out infinite;
+        }
+
+        @keyframes bistarRing {
+          from {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+          to {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
+        }
+
+        @keyframes bistarRingReverse {
+          from {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
+          to {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+        }
+
+        @keyframes bistarPulse {
+          0%, 100% {
+            opacity: 0.35;
+            scale: 1;
+          }
+          50% {
+            opacity: 0.9;
+            scale: 1.5;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .bistar-ring,
+          .bistar-ring-center {
+            animation: none !important;
+          }
+        }
+      `}</style>
+
+      {/* INTRO */}
+
+      <section className="relative isolate overflow-hidden">
+        <RingDecoration className="-right-32 top-12 h-[390px] w-[390px] md:right-0 md:top-0" />
+
+        <div className="container-page relative z-10 pb-12 pt-6 md:pb-16 md:pt-8">
+          <div className="grid items-end gap-6 md:grid-cols-12">
+            <div className="md:col-span-9">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-7 bg-[#D80880]" />
+                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#D80880]">
+                  Bistar Brand Studio
+                </p>
+              </div>
+
+              <h1 className="mt-5 max-w-5xl font-serif text-4xl leading-[1.12] tracking-tight md:text-6xl lg:text-7xl">
+                Moments, stories
+                <br />
+                <span className="text-[#D80880]">
+                  & experiences.
+                </span>
+              </h1>
+
+              <p className="mt-5 max-w-xl text-sm leading-7 text-ink-soft md:text-base">
+                Discover the events, celebrations, creative stories
+                and memorable moments that bring the world of
+                Bistar Water to life.
+              </p>
+            </div>
+
+            <div className="hidden justify-end pb-2 md:col-span-3 md:flex">
+              <p className="max-w-[150px] text-right text-[10px] uppercase leading-6 tracking-[0.2em] text-muted">
+                Creating memories.
+                <br />
+                Celebrating connections.
+                <br />
+                Sharing experiences.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-    </div>
+      {/* YOUTUBE VIDEOS */}
+
+      {videos.length > 0 && (
+        <section className="container-page pb-14 md:pb-16">
+          <SectionHeading
+            eyebrow="Watch Bistar"
+            title="Videos & Brand Films"
+            description="A closer look at our brand, our products and the stories behind every moment."
+          />
+
+          <div className="grid gap-7 md:grid-cols-2 md:gap-6">
+            {videos.map((item) => {
+              const embedUrl = item.videoUrl
+                ? getYouTubeEmbed(item.videoUrl)
+                : null;
+
+              return (
+                <article key={item.id} className="group min-w-0">
+                  {embedUrl ? (
+                    <div className="aspect-video overflow-hidden rounded-xl bg-ink">
+                      <iframe
+                        src={embedUrl}
+                        title={item.title}
+                        className="h-full w-full"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  ) : (
+                    <a
+                      href={item.videoUrl || "#"}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex aspect-video items-center justify-center rounded-xl bg-ink text-white"
+                    >
+                      Watch Video ↗
+                    </a>
+                  )}
+
+                  <div className="mt-3 flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-serif text-xl md:text-2xl">
+                        {item.title}
+                      </h3>
+
+                      {item.description && (
+                        <p className="mt-1.5 max-w-lg text-sm leading-6 text-ink-soft">
+                          {item.description}
+                        </p>
+                      )}
+                    </div>
+
+                    <span className="shrink-0 text-[10px] tracking-widest text-[#D80880]">
+                      FILM
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* INSTAGRAM REELS */}
+
+      {reels.length > 0 && (
+        <section className="relative isolate overflow-hidden bg-[#FFF5FA] py-12 md:py-16">
+          <RingDecoration className="-left-36 top-1/2 h-[390px] w-[390px]" />
+
+          <div className="container-page relative z-10">
+            <SectionHeading
+              eyebrow="Follow Our Journey"
+              title="Instagram Reels"
+              description="Real moments, celebrations and stories from the Bistar community. Follow along with us."
+            />
+
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+              {reels.map((item) => {
+                const image = getImages(item)[0];
+
+                return (
+                  <article key={item.id} className="group min-w-0">
+                    <a
+                      href={item.instagramUrl || "#"}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="relative block overflow-hidden rounded-xl bg-ink"
+                    >
+                      {image ? (
+                        <img
+                          src={image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="aspect-[9/14] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex aspect-[9/14] w-full items-center justify-center bg-[#FFF5FA] text-sm text-[#D80880]">
+                          Thumbnail not available
+                        </div>
+                      )}
+
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" />
+
+                      <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-sm text-[#D80880]">
+                        ↗
+                      </span>
+
+                      <span className="absolute bottom-3 left-3 flex items-center gap-2 text-[10px] font-medium uppercase tracking-widest text-white md:bottom-4 md:left-4">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/70">
+                          ▶
+                        </span>
+                        Watch Reel
+                      </span>
+                    </a>
+
+                    <h3 className="mt-3 font-serif text-base leading-snug md:text-xl">
+                      {item.title}
+                    </h3>
+
+                    {item.description && (
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-ink-soft md:text-sm">
+                        {item.description}
+                      </p>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SOCIAL MEDIA POSTS */}
+
+      {posts.length > 0 && (
+        <section className="relative isolate overflow-hidden py-12 md:py-16">
+          <RingDecoration className="-right-48 top-1/2 h-[390px] w-[390px]" />
+
+          <div className="container-page relative z-10">
+            <SectionHeading
+              eyebrow="From Our Socials"
+              title="Social Media Posts"
+              description="A collection of Bistar Water campaigns, announcements and creative expressions."
+            />
+
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+              {posts.map((item) => (
+                <article key={item.id} className="group min-w-0">
+                  <PostGallery item={item} />
+
+                  <div className="pt-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-serif text-base leading-snug md:text-xl">
+                        {item.title}
+                      </h3>
+
+                      <span className="shrink-0 text-xs text-[#D80880]">
+                        ↗
+                      </span>
+                    </div>
+
+                    {item.description && (
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-ink-soft md:text-sm">
+                        {item.description}
+                      </p>
+                    )}
+
+                    {item.instagramUrl && (
+                      <a
+                        href={item.instagramUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-3 inline-block border-b border-[#D80880] pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D80880]"
+                      >
+                        View on Instagram
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* EVENTS & ACTIVITIES */}
+
+      {events.length > 0 && (
+        <section className="relative isolate overflow-hidden bg-[#FFF5FA] py-12 md:py-16">
+          <RingDecoration className="-right-40 top-24 h-[390px] w-[390px]" />
+
+          <div className="container-page relative z-10">
+            <SectionHeading
+              eyebrow="Our Experiences"
+              title="Events & Activities"
+              description="Every event has its own story. Explore the people, places and memorable experiences captured along our journey."
+            />
+
+            <div className="space-y-12 md:space-y-16">
+              {events.map((item, index) => {
+                const imageCount = getImages(item).length;
+
+                return (
+                  <article key={item.id}>
+                    <div className="grid items-end gap-3 border-b border-[#D80880]/15 pb-4 md:grid-cols-12">
+                      <div className="md:col-span-9">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D80880]">
+                          Bistar Events / {String(index + 1).padStart(2, "0")}
+                        </p>
+
+                        <h3 className="mt-2.5 font-serif text-2xl leading-tight md:text-4xl">
+                          {item.title}
+                        </h3>
+
+                        {item.description && (
+                          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-soft">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between md:col-span-3 md:block md:text-right">
+                        <p className="text-[10px] uppercase tracking-widest text-muted">
+                          Event Gallery
+                        </p>
+
+                        <p className="font-serif text-xl md:mt-1 md:text-2xl">
+                          {String(imageCount).padStart(2, "0")}
+                          <span className="ml-2 text-xs text-muted">
+                            Photos
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <EventGallery item={item} />
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* BRAND MOMENTS */}
+
+      {brand.length > 0 && (
+        <section className="container-page py-12 md:py-16">
+          <SectionHeading
+            eyebrow="Behind The Brand"
+            title="Brand Moments"
+            description="The little details, meaningful connections and moments that make Bistar what it is."
+          />
+
+          <div className="grid gap-7 md:grid-cols-3 md:gap-5">
+            {brand.map((item) => (
+              <article key={item.id} className="min-w-0">
+                <EventGallery item={item} />
+
+                <h3 className="mt-3 font-serif text-xl md:text-2xl">
+                  {item.title}
+                </h3>
+
+                {item.description && (
+                  <p className="mt-2 text-sm leading-6 text-ink-soft">
+                    {item.description}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* EMPTY STATE */}
+
+      {items.length === 0 && (
+        <section className="container-page pb-16">
+          <div className="rounded-2xl border border-[#D80880]/15 bg-[#FFF5FA] px-6 py-14 text-center">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-[#D80880]">
+              Bistar Brand Studio
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl md:text-4xl">
+              Stories coming soon.
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-ink-soft">
+              Our latest events, videos and brand moments will appear here.
+            </p>
+          </div>
+        </section>
+      )}
+    </main>
   );
 }

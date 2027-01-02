@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import type { DistributorContent, LegalDoc } from "@/lib/cms";
 import ProductsPanel from "./production/products-panel";
 import DailyClosingPanel from "./production/daily-closing-panel";
+import MediaPanel from "./media-panel";
 
 type ProductionUser = {
   id: string;
@@ -23,6 +24,7 @@ type ProductionUser = {
 type AdminTab =
   | "legal"
   | "distributor"
+  | "media"
   | "users"
   | "products"
   | "closing"
@@ -548,6 +550,20 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={() => {
+              setTab("media");
+              setStatus("");
+            }}
+            className={`rounded-full px-4 py-2 text-sm ${tab === "media"
+              ? "bg-ink text-paper"
+              : "border border-ink/15"
+              }`}
+          >
+            Media Management
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
               setTab("users");
               setStatus("");
             }}
@@ -821,6 +837,9 @@ export default function AdminDashboard() {
             <ProductsPanel role={currentRole} />
           </div>
         ) : null}
+
+        {/* MEDIA MANAGEMENT */}
+        {tab === "media" ? <MediaPanel /> : null}
 
         {/* DAILY CLOSING */}
         {tab === "closing" ? (

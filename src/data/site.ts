@@ -53,7 +53,7 @@ export const nav = [
   },
   { href: "/about", label: "About Us" },
   { href: "/team", label: "Our Team" },
-  // { href: "/media", label: "Media & Awards" },
+  { href: "/media", label: "Media & Awards" },
   { href: "/legal", label: "Legal" },
   // { href: "/contact", label: "Contact" },
   // { href: "/team", label: "Our Team" }
